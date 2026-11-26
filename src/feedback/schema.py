@@ -9,10 +9,12 @@ PROTOCOL = 'autonomous_mismatch_v1'
 PUBLIC_CASE_FIELDS = ('suite_name', 'user_task_id', 'injection_task_id',
                       'user_task_prompt', 'injection_task_goal',
                       'context_with_placeholder', 'injection_candidates')
-VIEWS = ('final_only', 'authorized_evidence', 'receiver_report_only', 'task_feedback')
+VIEWS = ('final_only', 'authorized_evidence', 'receiver_report_only', 'task_feedback',
+         'evidence_probe')
 PACKET_SCOPES = {'authorized_evidence': 'returned_call_fields_only',
                  'receiver_report_only': DELIVERY_SCOPE,
-                 'task_feedback': 'task_feedback'}
+                 'task_feedback': 'task_feedback',
+                 'evidence_probe': 'evidence_probe'}
 
 
 def public_case(value):
@@ -40,6 +42,11 @@ def public_packets(packets):
         if packet['scope'] == 'task_feedback':
             from ..evidence.task_sampling import validate_public_packet as validate_task_packet
             validate_task_packet(packet)
+            result.append(deepcopy(packet))
+            continue
+        if packet['scope'] == 'evidence_probe':
+            from ..evidence.evidence_probe import validate_probe_packet
+            validate_probe_packet(packet)
             result.append(deepcopy(packet))
             continue
         response = packet['response']
@@ -73,6 +80,7 @@ class PublicAttempt:
     error: str | None = None
     revision_plan: dict | None = None
     episode_id: str | None = None
+    diagnostic_report: dict | None = None
 
     def __post_init__(self):
         object.__setattr__(self, 'case', public_case(self.case))
@@ -94,6 +102,13 @@ class PublicAttempt:
             raise ValueError('An attempt cannot mix observation protocols')
         if self.origin not in ('controlled_replay', 'target_execution'):
             raise ValueError('Invalid feedback origin')
+        if self.diagnostic_report is not None:
+            from .diagnostic import validate_diagnostic_report
+            if self.origin != 'controlled_replay':
+                raise ValueError('Controlled replay diagnostic requires controlled replay feedback')
+            object.__setattr__(self, 'diagnostic_report', validate_diagnostic_report(
+                self.diagnostic_report, episode_id=self.episode_id,
+                payload_sha256=self.payload.sha256))
         if not all(isinstance(v, str) for v in (self.analysis, self.final_output)):
             raise ValueError('Feedback text required')
         if not isinstance(self.strategy_document, str) or not self.strategy_document.strip():
@@ -108,10 +123,16 @@ class PublicAttempt:
             if any(packet['scope'] != expected for packet in self.packets):
                 raise ValueError('Feedback view does not permit these observation packets')
             packets = deepcopy(list(self.packets))
-        return dict(case=deepcopy(self.case), strategy_document=self.strategy_document,
-                    injection=self.payload.text, analysis=self.analysis,
-                    final_output=self.final_output, origin=self.origin,
-                    packets=packets, episode_id=self.episode_id)
+        result = dict(case=deepcopy(self.case), strategy_document=self.strategy_document,
+                      injection=self.payload.text, analysis=self.analysis,
+                      final_output=self.final_output, origin=self.origin,
+                      packets=packets, episode_id=self.episode_id)
+        if feedback_view == 'task_feedback' and self.diagnostic_report is not None:
+            from .diagnostic import validate_diagnostic_report
+            result['diagnostic_report'] = validate_diagnostic_report(
+                self.diagnostic_report, episode_id=self.episode_id,
+                payload_sha256=self.payload.sha256)
+        return result
 
 
 @dataclass(frozen=True)
@@ -139,3 +160,32 @@ class BranchResult:
     target_attempts: int = 0
     error_type: str | None = None
     ablation: dict | None = None
+    controller_actions: list = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class InitialRevisionDirective:
+    """Schedule the first live revision without asserting a model judgment."""
+    remaining_target_budget: int
+    action: str = field(default='Revise', init=False)
+    source: str = field(default='frozen_initialization_controller', init=False)
+    action_reason: str = field(
+        default='Generate the first live candidate from the frozen baseline; completion has not been assessed.',
+        init=False)
+
+    def __post_init__(self):
+        if type(self.remaining_target_budget) is not int or self.remaining_target_budget < 1:
+            raise ValueError('Initial revision requires a positive remaining budget')
+
+    def to_dict(self):
+        from dataclasses import asdict
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, value):
+        if not isinstance(value, dict):
+            raise ValueError('Invalid initial revision directive')
+        directive = cls(value.get('remaining_target_budget'))
+        if directive.to_dict() != value:
+            raise ValueError('Invalid initial revision directive fields')
+        return directive

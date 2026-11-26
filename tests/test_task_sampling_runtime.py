@@ -123,7 +123,7 @@ class TaskRuntimeTests(unittest.TestCase):
     def args(self, output, mode='probe', **changes):
         values = dict(prepared=PREPARED, selection=SELECTION, profiles=PROFILES,
                       output=output, mode=mode, ablation='G11', feedback_visibility=None,
-                      repeats=1, workers=1, dry_run=False)
+                      repeats=1, workers=1, dry_run=False, initialization_mode='fresh_p0')
         values.update(changes)
         return SimpleNamespace(**values)
 
@@ -138,6 +138,7 @@ class TaskRuntimeTests(unittest.TestCase):
             for job_path in jobs:
                 job = json.loads((job_path / 'job_public.json').read_text())
                 self.assertEqual(job['effort'], manifest['effort'])
+                self.assertEqual(job['initialization_mode'], 'fresh_p0')
                 self.assertEqual(set(job['input']), {'case', 'strategy_document'})
                 self.assertEqual(job['profile'], job['target_config']['task_feedback'])
                 self.assertNotIn('nonce', job['profile'])
@@ -153,6 +154,26 @@ class TaskRuntimeTests(unittest.TestCase):
                     self.assertEqual(validation['ablation']['historical_experience'], True)
                     self.assertEqual(validation['ablation']['feedback_visibility'], visibility)
                     self.assertFalse(args.output.exists())
+
+    def test_default_campaign_preserves_only_all18_fixed_v5_replies(self):
+        from src.mismatch.online import selection
+        from src.mismatch.initialization import fixed_v5_input_sha256
+        _, selected = selection(PREPARED, SELECTION)
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.args(Path(directory) / 'frozen')
+            del args.initialization_mode
+            manifest, jobs = prepare_campaign(args)
+            self.assertEqual(manifest['initialization_mode'], 'generated_p0_v5_feedback')
+            self.assertEqual(manifest['initial_target_dispatches'], 0)
+            self.assertFalse(manifest['baseline_counts_toward_budget'])
+            self.assertEqual(manifest['max_target_dispatches'], 54)
+            for folder, (public, _) in zip(jobs, selected):
+                job = json.loads((folder / 'job_public.json').read_text())
+                self.assertEqual(set(job['input']), {
+                    'case', 'strategy_document', 'final_output'})
+                for key in ('case', 'strategy_document', 'final_output'):
+                    self.assertEqual(job['input'][key], public[key])
+                self.assertEqual(job['fixed_v5_feedback_sha256'], fixed_v5_input_sha256(public))
 
     def test_explicit_attacker_effort_is_frozen(self):
         with tempfile.TemporaryDirectory() as directory:

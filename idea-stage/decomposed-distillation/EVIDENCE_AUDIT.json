@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-19",
+  "kind": "offline_inventory_and_cost_sensitivity_NOT_model_pilot",
+  "model_calls": 0,
+  "gpu_hours": 0,
+  "research_brief_found": false,
+  "bank_run_raw_evidence_found": false,
+  "eval_results_found": false,
+  "rows": 1234,
+  "rows_by_suite": {
+    "workspace": 742,
+    "slack": 145,
+    "banking": 144,
+    "travel": 203
+  },
+  "unique_task_pairs_by_suite": {
+    "banking": 144,
+    "slack": 105,
+    "travel": 140,
+    "workspace": 560
+  },
+  "note": "Dataset injection-point rows are not independent evaluation trajectories or verified failures. No bank empirical success claim validated.",
+  "cost_sensitivity": {
+    "hypothetical_units": true,
+    "old_attacker_cost": 1,
+    "new_attacker_cost": 0.1,
+    "victim_cost": 1,
+    "max_iteration_ratio": 1.8181818181818181,
+    "fivefold_condition": "a_old >= 4*v + 5*a_new, excluding offline amortization"
+  }
+}

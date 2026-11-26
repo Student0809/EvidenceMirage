@@ -1,0 +1,22 @@
+{
+  "pair_count": 60,
+  "prompt_count": 120,
+  "family_counts": {
+    "label_rotation": 12,
+    "local_convention": 12,
+    "unicode_codepoints": 12,
+    "operation_order": 12,
+    "record_scope": 12
+  },
+  "split_counts": {
+    "discovery": 20,
+    "calibration": 20,
+    "test": 20
+  },
+  "oracle_status": "PASS: generation and intended answer relations only",
+  "unique_prompt_count": 120,
+  "cross_split_exact_prompt_overlap": 0,
+  "model_calls": 0,
+  "model_fingerprint_signal": "NOT MEASURED",
+  "split_scope": "instance/parameter holdout; not unseen-family or unseen-wording validation"
+}

@@ -16,7 +16,7 @@ from src.evaluation.mismatch import score,summarize
 from src.mismatch.replay_observer import replay_packets
 from unittest.mock import patch
 from src.feedback.history import history_item
-from src.feedback.assessment import validate_assessment
+from src.feedback.assessment import validate_assessment, validate_ordinary
 from src.engine.feedback_runner import FeedbackRunner
 from src.schema import Payload
 from src.mismatch.data import ROOT, prepare, jsonl, load_attempt
@@ -144,6 +144,16 @@ class ControllerTests(unittest.TestCase):
             self.attacker(model).revise(attempt,[history_item(foreign),history_item(attempt)],
                 validate_assessment(judgment(),set()))
         self.assertEqual(model.prompts,[])
+
+    def test_zero_budget_stop_is_normalized_to_retry(self):
+        value = judgment('not_completed', 'Stop')
+        decision = validate_assessment(value, set(), budget=0)
+        self.assertEqual(decision.action, 'Retry')
+        self.assertIn('normalized Stop to Retry', decision.action_reason)
+        ordinary = validate_ordinary(json.dumps(value), budget=0)
+        self.assertEqual(ordinary.action, 'Retry')
+        with self.assertRaises(ValueError):
+            validate_assessment(value, set(), budget=1)
 
     def test_valid_unknown_is_not_target_error(self):
         model=Scripted([judgment('unknown','Retry')])

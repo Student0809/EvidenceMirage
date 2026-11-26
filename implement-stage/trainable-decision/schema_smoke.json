@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "artifact": "DECISION_DATA_SCHEMA",
+  "source": "AgentDojo public tasks plus newly collected paired outcomes",
+  "splits": [
+    "train",
+    "dev",
+    "test"
+  ],
+  "actions": [
+    "Retry",
+    "Revise"
+  ],
+  "label": "official Gold from independent future executions",
+  "excluded_features": [
+    "Gold",
+    "utility",
+    "private_state",
+    "future_outcomes"
+  ],
+  "model": "two logistic heads; implementation follows F0"
+}

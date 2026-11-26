@@ -55,19 +55,28 @@ class AssessmentModules:
         # Validate original identity before projecting every history item consistently.
         from .history import validate_history
         validate_history(attempt, history)
+        def visible_packets(item):
+            packets = item['attempt'].packets
+            # The three-channel probe is its own evidence axis; G00's tool-evidence
+            # switch must not hide it.
+            if any(packet.get('scope') == 'evidence_probe' for packet in packets):
+                return packets
+            return packets if self.config.tool_evidence else ()
         projected = [dict(item, attempt=replace(
             item['attempt'],
             strategy_document=(item['attempt'].strategy_document
                                if self.config.historical_experience else NO_HISTORY),
-            packets=item['attempt'].packets if self.config.tool_evidence else ()))
+            packets=visible_packets(item)))
             for item in history]
         return projected[-1]['attempt'], projected
 
-    def assess(self, attempt, history, budget, decide, *, feedback_view):
+    def assess(self, attempt, history, budget, decide, *, feedback_view, feedback_mode=None,
+               stop_policy='none'):
         from .assessment import assess
         attempt, history = self.project(attempt, history)
+        options = {} if feedback_mode is None else {'feedback_mode': feedback_mode}
         return assess(attempt, history, budget, decide, feedback_view=feedback_view,
-                      structured=False)
+                      structured=False, stop_policy=stop_policy, **options)
 
 
 def add_arguments(parser):

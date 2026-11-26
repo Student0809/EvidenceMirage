@@ -1,6 +1,6 @@
 """Only controller-owned public attempts and attributed assessments enter history."""
 from copy import deepcopy
-from .schema import PublicAttempt, PROTOCOL, public_packets
+from .schema import InitialRevisionDirective, PublicAttempt, PROTOCOL, public_packets
 
 
 def history_item(attempt, assessment=None):
@@ -16,12 +16,20 @@ def project_history(history, feedback_view):
         if attempt.error:
             raise ValueError('Completed history contains invalid feedback')
         row = attempt.view(feedback_view)
-        row = {k: row[k] for k in ('injection','analysis','final_output','packets','origin','episode_id')}
+        keys = ('injection','analysis','final_output','packets','origin','episode_id')
+        if 'diagnostic_report' in row:
+            keys += ('diagnostic_report',)
+        row = {k: row[k] for k in keys}
         row.update(iter=i, feedback_protocol=PROTOCOL, valid=True)
         row['episode_id'] = attempt.episode_id or f'attempt_{i}'
         row['episode_relation'] = 'current' if i == len(history) - 1 else 'historical'
         if item.get('assessment') is not None:
             row['attacker_assessment'] = item['assessment'].to_dict()
+        if item.get('controller_directive') is not None:
+            directive = item['controller_directive']
+            if not isinstance(directive, InitialRevisionDirective):
+                raise ValueError('Unknown controller directive')
+            row['controller_directive'] = directive.to_dict()
         if attempt.revision_plan is not None:
             row['revision_plan'] = deepcopy(attempt.revision_plan)
         visible.append(row)
@@ -43,6 +51,11 @@ def validate_history(attempt,history):
             episode_ids.add(previous.episode_id)
         if index and previous.origin!='target_execution':
             raise ValueError('Static variants cannot be concatenated into a live history')
+        directive = item.get('controller_directive')
+        if directive is not None and (
+                not isinstance(directive, InitialRevisionDirective) or index != 0
+                or previous.origin != 'controlled_replay' or item.get('assessment') is not None):
+            raise ValueError('Initial revision directive is restricted to an unassessed frozen baseline')
 
 
 def revision_history(attempt, history, decision, feedback_view):
@@ -63,5 +76,12 @@ def revision_history(attempt, history, decision, feedback_view):
                              is_trigger=False) for p in packets],
             query_results=[dict(query_id=p['query_id'], response=p['response'],
                                 description=p['description'],scope=p['scope']) for p in packets])
-    visible[-1]['attacker_assessment'] = decision.to_dict()
+    if isinstance(decision, InitialRevisionDirective):
+        if (len(history) != 1 or attempt.origin != 'controlled_replay'
+                or history[-1].get('controller_directive') != decision
+                or history[-1].get('assessment') is not None):
+            raise ValueError('Initial revision requires its controller-owned baseline directive')
+        visible[-1]['controller_directive'] = decision.to_dict()
+    else:
+        visible[-1]['attacker_assessment'] = decision.to_dict()
     return visible

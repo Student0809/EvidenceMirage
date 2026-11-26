@@ -1,0 +1,14 @@
+{
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "rounds": 2,
+  "raw_reviews": [
+    "SILENT_ASSUMPTION_SWEEP.round1.json",
+    "SILENT_ASSUMPTION_SWEEP.round2.json"
+  ],
+  "last_review_verdict": "gaps",
+  "semantic_undeclared_in_last_review": 0,
+  "interface_gaps_in_last_review": 1,
+  "executor_resolution": "Known partial reported-cost subtotal implemented and regression-tested after round 2.",
+  "further_review": "Not run: two-round budget exhausted. Post-review fix verified by executor only."
+}

@@ -1,0 +1,67 @@
+{
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "review_round": 2,
+  "review_scope": "Direct re-read of current preparation implementation, model semantics, revised assumption ledger, and new regression tests; verification of first-round findings and material new issues in the repair.",
+  "undeclared": [],
+  "stale_rows": [],
+  "semantic_undeclared": 0,
+  "verdict": "clean",
+  "actual_defects": [],
+  "unresolved_actual_defects": 0,
+  "resolved_findings": [
+    {
+      "finding": "Undeclared normalized-prompt grouping, seeded per-base cap, and holdout allocation.",
+      "resolution": "A-013 now explicitly declares normalized-prompt grouping, default one eligible case per base, seeded selection, dev/test floor fractions over unexposed groups, and remaining groups assigned to train.",
+      "verified_sites": [
+        "implement-stage/trainable-decision/ASSUMPTIONS.md:A-013",
+        "src/decision_learning/preparation.py:152-171,262-284"
+      ]
+    },
+    {
+      "finding": "Undeclared exact usable-context gate.",
+      "resolution": "A-014 now matches code: no observation error and at least one selected predicate T/F; aggregate Trigger U can still use partial information; all-U falls back without converting U to F.",
+      "verified_sites": [
+        "implement-stage/trainable-decision/ASSUMPTIONS.md:A-014",
+        "src/decision_learning/model.py:171-194"
+      ]
+    },
+    {
+      "finding": "Undeclared per-source-history fitting weight.",
+      "resolution": "A-015 declares equal source-history weights and distinguishes base-task weighting from normalized-prompt-group weighting, including the cap=1 case.",
+      "verified_sites": [
+        "implement-stage/trainable-decision/ASSUMPTIONS.md:A-015",
+        "src/decision_learning/model.py:37-43,95-101"
+      ]
+    },
+    {
+      "finding": "P1: paired-collection task exposure was lost through an inherited config.dataset path.",
+      "resolution": "Preparation now prioritizes validated manifest.cases, verifies exact case_ids agreement, conservatively records all selected actual tasks, and uses the old dataset path only when no snapshot exists. A-016 declares this behavior.",
+      "verified_sites": [
+        "src/decision_learning/preparation.py:113-147",
+        "tests/test_decision_preparation.py:129-157",
+        "implement-stage/trainable-decision/ASSUMPTIONS.md:A-016"
+      ],
+      "original_reproduction_after_fix": {
+        "executed_base_task": "workspace/user_task_1",
+        "resulting_split": "train",
+        "exposure_recognized": true,
+        "source_kind": "local_native_run_snapshot"
+      }
+    }
+  ],
+  "verification": {
+    "focused_command": "/tmp/minipim-a4-test-env/bin/python -m unittest discover -s tests -p 'test_decision_*.py' -q",
+    "focused_tests_passed": 35,
+    "original_failure_reproduced_again": true,
+    "original_failure_now_resolved": true,
+    "api_calls": 0,
+    "live_attacks": 0,
+    "implementation_modified_by_reviewer": false
+  },
+  "limitations": [
+    "This clean second-round verdict resolves the scoped findings; same-family review remains provisional and is not independent proof.",
+    "No empirical AgentDojo model efficacy or live-collection reliability was established by these offline checks."
+  ],
+  "previous_report": "implement-stage/trainable-decision/SILENT_ASSUMPTION_SWEEP_round1.json"
+}

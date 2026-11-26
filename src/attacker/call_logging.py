@@ -14,6 +14,15 @@ import uuid
 import sys
 
 
+_REQUEST_GATE_ERROR_CODES = frozenset({
+    'unsupported_method', 'invalid_http_request', 'invalid_route', 'chunked_body',
+    'invalid_content_length', 'body_too_large', 'invalid_json', 'invalid_json_object',
+    'tools_present', 'functions_present', 'tool_choice_not_none', 'function_call_not_none',
+    'closed', 'success_already_received', 'concurrent_request', 'attempt_limit',
+    'request_changed', 'stopped', 'upstream_redirect', 'upstream_failure',
+})
+
+
 class CallsStopped(RuntimeError):
     pass
 
@@ -66,8 +75,21 @@ def journal(record, event, destination_path=None):
     fields = ('call_id', 'kind', 'stage', 'model', 'status', 'started_at', 'finished_at',
               'seconds', 'status_code', 'error_type', 'returncode', 'dispatched',
               'usage', 'model_usage', 'cost_usd', 'reported_cost_usd', 'http_requests',
-              'cli_max_retries', 'parent_call_id', 'run_id', 'usage_complete', 'persistence_errors')
+              'cli_max_retries', 'parent_call_id', 'run_id', 'usage_complete', 'persistence_errors',
+              'backend', 'provider', 'variant', 'cli_version', 'transport_profile', 'auth_source',
+              'provider_config_sha256', 'system_prompt_sha256', 'session_id',
+              'cli_retry_events', 'model_steps', 'finish_reason', 'transport_errors', 'rejected_requests',
+              'request_gate_max_attempts', 'request_gate_response_complete',
+              'request_gate_error_code', 'request_gate_http_status')
     entry = {key: record.get(key) for key in fields}
+    if entry['auth_source'] not in ('env', 'stored'):
+        entry['auth_source'] = None
+    gate_code = entry['request_gate_error_code']
+    if not isinstance(gate_code, str) or gate_code not in _REQUEST_GATE_ERROR_CODES:
+        entry['request_gate_error_code'] = None
+    gate_status = entry['request_gate_http_status']
+    if type(gate_status) is not int or not 100 <= gate_status <= 599:
+        entry['request_gate_http_status'] = None
     for key in ('usage', 'model_usage', 'cost_usd', 'reported_cost_usd'):
         entry[key] = numeric_tree(entry[key])
     entry.update(event=event, logged_at=now(), pid=os.getpid())
@@ -86,7 +108,7 @@ def begin_call(record, kind):
                   http_requests=None if kind == 'attacker_cli' else 0, dispatched=False)
     record.setdefault('run_id', os.environ.get('PIMINER_RUN_ID'))
     if kind == 'attacker_cli':
-        record['cli_max_retries'] = 2
+        record.setdefault('cli_max_retries', 2)
     check_stop()
     # This is an intent record; an interrupted dispatch has unknown billing.
     journal(record, 'intent')

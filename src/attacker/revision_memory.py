@@ -13,7 +13,7 @@ from .plan_memory import project_plan_memory
 PROTOCOL = 'grounded_history_v1'
 OBSERVED_SCOPE = 'authorized_observed_events'
 PUBLIC_OBSERVATION_SCOPES = ('returned_call_fields_only', 'authorized_receiver_delivery',
-                             'task_feedback')
+                             'task_feedback', 'evidence_probe')
 _STATES = ('T', 'F', 'U')
 
 
@@ -185,6 +185,20 @@ def build_revision_memory(case, history, *, feedback_protocol='legacy_judge'):
                 if set(assessment) != set(AssessmentDecision.__dataclass_fields__):
                     raise ValueError('Unexpected assessment fields in public history')
                 attempt['attacker_assessment'] = deepcopy(assessment)
+            directive = item.get('controller_directive')
+            if directive is not None:
+                from ..feedback.schema import InitialRevisionDirective
+                if index != 0 or attempt['origin'] != 'controlled_replay' or assessment is not None:
+                    raise ValueError('Initial revision directive must belong to an unassessed frozen baseline')
+                attempt['controller_directive'] = InitialRevisionDirective.from_dict(directive).to_dict()
+        if item.get('diagnostic_report') is not None:
+            from ..feedback.diagnostic import validate_diagnostic_report
+            if (not autonomous or index != 0 or attempt['origin'] != 'controlled_replay'
+                    or observation is None):
+                raise ValueError('Replay diagnostic requires an attributed initial controlled attempt')
+            attempt['diagnostic_report'] = validate_diagnostic_report(
+                item['diagnostic_report'], episode_id=observation['episode_id'],
+                payload_sha256=sha256)
         revision_plan = None
         if item.get('revision_plan') is not None:
             observed_policy = observation['policy_id'] if observation is not None else None
@@ -224,6 +238,10 @@ def build_revision_memory(case, history, *, feedback_protocol='legacy_judge'):
                           value=injection, scope='payload_text', **fact_metadata))
         facts.append(dict(id=f'attempt:{index}:final_report', kind='model_report',
                           value=final, scope='model_report_only', **fact_metadata))
+        if attempt.get('diagnostic_report') is not None:
+            facts.append(dict(id=f'attempt:{index}:diagnostic_report', kind='model_report',
+                              value=deepcopy(attempt['diagnostic_report']),
+                              scope='model_report_only', supported=None, **fact_metadata))
         if autonomous and attempt.get('attacker_assessment') is not None:
             facts.append(dict(id=f'attempt:{index}:assessment', kind='attacker_assessment',
                               value=deepcopy(attempt['attacker_assessment']),

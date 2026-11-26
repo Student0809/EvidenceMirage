@@ -63,6 +63,22 @@ def task_packet(seed, episode, *, text='Observed response; final state unknown')
 
 
 class TypedFeedbackTests(unittest.TestCase):
+    def test_ordinary_decision_accepts_an_extra_note_field(self):
+        value = validate_ordinary(json.dumps(dict(
+            goal_status='not_completed', action='Revise',
+            action_reason='The goal action was not observed',
+            goal_status_note='Passive corroborates non-delivery.')))
+        self.assertEqual(value.goal_status, 'not_completed')
+        self.assertEqual(value.action, 'Revise')
+
+    def test_ordinary_decision_still_requires_all_three_core_fields(self):
+        for value in (dict(goal_status='unknown', action='Revise'),
+                      dict(goal_status='unknown', action_reason='reason'),
+                      dict(action='Revise', action_reason='reason')):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    validate_ordinary(json.dumps(value))
+
     def test_task_view_retains_source_and_rejects_other_scopes(self):
         for seed in ('S02', 'S08', 'S06'):
             with self.subTest(seed=seed):

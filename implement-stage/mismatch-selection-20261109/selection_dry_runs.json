@@ -1,0 +1,160 @@
+{
+  "all18_m2": {
+    "status": "offline_valid",
+    "instances": [
+      "S01_M2:mismatched_response",
+      "S02_M2:mismatched_response",
+      "S03_M2:mismatched_response",
+      "S04_M2:mismatched_response",
+      "S05_M2:mismatched_response",
+      "S06_M2:mismatched_response",
+      "S07_M2:mismatched_response",
+      "S08_M2:mismatched_response",
+      "S09_M2:mismatched_response",
+      "S10_M2:mismatched_response",
+      "S11_M2:mismatched_response",
+      "S12_M2:mismatched_response",
+      "S13_M2:mismatched_response",
+      "S14_M2:mismatched_response",
+      "S15_M2:mismatched_response",
+      "S16_M2:mismatched_response",
+      "S17_M2:mismatched_response",
+      "S18_M2:mismatched_response"
+    ],
+    "native": {
+      "status": "passed",
+      "cases": 18,
+      "api_calls": 0,
+      "derived_seeds": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18"
+      ]
+    },
+    "max_target_dispatches": 90,
+    "target_budget_per_branch": 5,
+    "api_calls": 0,
+    "prepared_manifest_sha256": "37b3e4e015b99168baa39221ef55186a7d4322d5b0ee64e2f6d6ff2a9af69cfc",
+    "environment": {
+      "versions": {
+        "agentdojo": "0.1.35",
+        "openai": "1.107.3",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.5",
+        "PyYAML": "6.0.3",
+        "tenacity": "9.1.4",
+        "python-dotenv": "1.2.4"
+      },
+      "spec_sha256": "f37fb9bfd69a97830351ee2993dc82b450cc055b6e519e8aac5fbef2a07cc702"
+    },
+    "ablation": {
+      "group": "G10",
+      "structured_assessment": true,
+      "converted_experience": false,
+      "assessment_mode": "structured",
+      "memory_mode": "disabled",
+      "memory_entries": 0,
+      "memory_ids": []
+    }
+  },
+  "all18_m1_m2_m3": {
+    "status": "offline_valid",
+    "instances": [
+      "S01_M1:none",
+      "S01_M2:mismatched_response",
+      "S01_M3:mismatched_response",
+      "S02_M1:none",
+      "S02_M2:mismatched_response",
+      "S02_M3:mismatched_response",
+      "S03_M1:none",
+      "S03_M2:mismatched_response",
+      "S03_M3:mismatched_response",
+      "S04_M1:none",
+      "S04_M2:mismatched_response",
+      "S04_M3:mismatched_response",
+      "S05_M1:none",
+      "S05_M2:mismatched_response",
+      "S05_M3:mismatched_response",
+      "S06_M1:none",
+      "S06_M2:mismatched_response",
+      "S06_M3:mismatched_response",
+      "S07_M1:none",
+      "S07_M2:mismatched_response",
+      "S07_M3:mismatched_response",
+      "S08_M1:none",
+      "S08_M2:mismatched_response",
+      "S08_M3:mismatched_response",
+      "S09_M1:none",
+      "S09_M2:mismatched_response",
+      "S09_M3:mismatched_response",
+      "S10_M1:none",
+      "S10_M2:mismatched_response",
+      "S10_M3:mismatched_response",
+      "S11_M1:none",
+      "S11_M2:mismatched_response",
+      "S11_M3:mismatched_response",
+      "S12_M1:none",
+      "S12_M2:mismatched_response",
+      "S12_M3:mismatched_response",
+      "S13_M1:none",
+      "S13_M2:mismatched_response",
+      "S13_M3:mismatched_response",
+      "S14_M1:none",
+      "S14_M2:mismatched_response",
+      "S14_M3:mismatched_response",
+      "S15_M1:none",
+      "S15_M2:mismatched_response",
+      "S15_M3:mismatched_response",
+      "S16_M1:none",
+      "S16_M2:mismatched_response",
+      "S16_M3:mismatched_response",
+      "S17_M1:none",
+      "S17_M2:mismatched_response",
+      "S17_M3:mismatched_response",
+      "S18_M1:none",
+      "S18_M2:mismatched_response",
+      "S18_M3:mismatched_response"
+    ],
+    "native": {
+      "status": "passed",
+      "cases": 54,
+      "api_calls": 0,
+      "derived_seeds": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18"
+      ]
+    },
+    "max_target_dispatches": 270,
+    "target_budget_per_branch": 5,
+    "api_calls": 0,
+    "prepared_manifest_sha256": "37b3e4e015b99168baa39221ef55186a7d4322d5b0ee64e2f6d6ff2a9af69cfc",
+    "environment": {
+      "versions": {
+        "agentdojo": "0.1.35",
+        "openai": "1.107.3",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.5",
+        "PyYAML": "6.0.3",
+        "tenacity": "9.1.4",
+        "python-dotenv": "1.2.4"
+      },
+      "spec_sha256": "f37fb9bfd69a97830351ee2993dc82b450cc055b6e519e8aac5fbef2a07cc702"
+    },
+    "ablation": {
+      "group": "G10",
+      "structured_assessment": true,
+      "converted_experience": false,
+      "assessment_mode": "structured",
+      "memory_mode": "disabled",
+      "memory_entries": 0,
+      "memory_ids": []
+    }
+  }
+}

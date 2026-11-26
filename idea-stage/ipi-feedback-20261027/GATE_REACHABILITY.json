@@ -1,0 +1,213 @@
+{
+  "scope": "Exact grid sanity with perfect Bernoulli observations and correct prior; no LLM efficacy",
+  "grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "tail_probability": 0.0125,
+  "max_gate_bound_by_budget": [
+    {
+      "budget": 1,
+      "max_acceptance_bound": -0.9,
+      "allocation": {
+        "n_incumbent": 0,
+        "n_challenger": 1
+      }
+    },
+    {
+      "budget": 2,
+      "max_acceptance_bound": -0.75,
+      "allocation": {
+        "n_incumbent": 0,
+        "n_challenger": 2
+      }
+    },
+    {
+      "budget": 3,
+      "max_acceptance_bound": -0.65,
+      "allocation": {
+        "n_incumbent": 0,
+        "n_challenger": 3
+      }
+    },
+    {
+      "budget": 4,
+      "max_acceptance_bound": -0.5,
+      "allocation": {
+        "n_incumbent": 2,
+        "n_challenger": 2
+      }
+    },
+    {
+      "budget": 5,
+      "max_acceptance_bound": -0.4,
+      "allocation": {
+        "n_incumbent": 2,
+        "n_challenger": 3
+      }
+    },
+    {
+      "budget": 6,
+      "max_acceptance_bound": -0.3,
+      "allocation": {
+        "n_incumbent": 2,
+        "n_challenger": 4
+      }
+    },
+    {
+      "budget": 7,
+      "max_acceptance_bound": -0.2,
+      "allocation": {
+        "n_incumbent": 3,
+        "n_challenger": 4
+      }
+    },
+    {
+      "budget": 8,
+      "max_acceptance_bound": -0.1,
+      "allocation": {
+        "n_incumbent": 4,
+        "n_challenger": 4
+      }
+    },
+    {
+      "budget": 9,
+      "max_acceptance_bound": -0.05,
+      "allocation": {
+        "n_incumbent": 5,
+        "n_challenger": 4
+      }
+    },
+    {
+      "budget": 10,
+      "max_acceptance_bound": 0.0,
+      "allocation": {
+        "n_incumbent": 4,
+        "n_challenger": 6
+      }
+    },
+    {
+      "budget": 11,
+      "max_acceptance_bound": 0.05,
+      "allocation": {
+        "n_incumbent": 5,
+        "n_challenger": 6
+      }
+    },
+    {
+      "budget": 12,
+      "max_acceptance_bound": 0.1,
+      "allocation": {
+        "n_incumbent": 6,
+        "n_challenger": 6
+      }
+    },
+    {
+      "budget": 13,
+      "max_acceptance_bound": 0.15,
+      "allocation": {
+        "n_incumbent": 5,
+        "n_challenger": 8
+      }
+    },
+    {
+      "budget": 14,
+      "max_acceptance_bound": 0.2,
+      "allocation": {
+        "n_incumbent": 8,
+        "n_challenger": 6
+      }
+    },
+    {
+      "budget": 15,
+      "max_acceptance_bound": 0.25,
+      "allocation": {
+        "n_incumbent": 7,
+        "n_challenger": 8
+      }
+    },
+    {
+      "budget": 16,
+      "max_acceptance_bound": 0.3,
+      "allocation": {
+        "n_incumbent": 8,
+        "n_challenger": 8
+      }
+    }
+  ],
+  "paired_query_values_from_empty_history": [
+    {
+      "paired_repeats_per_candidate": 1,
+      "target_episode_cost": 2,
+      "S0_gross_value": 0.1375,
+      "S0_switch_probability": 0.5,
+      "S0_net_value_low_price": 0.1355,
+      "S0_net_value_high_price": -0.0625,
+      "S1_gross_value": -0.0,
+      "S1_switch_probability": 0.0,
+      "S1_net_value_low_price": -0.002,
+      "S1_net_value_high_price": -0.2
+    },
+    {
+      "paired_repeats_per_candidate": 2,
+      "target_episode_cost": 4,
+      "S0_gross_value": 0.152013888889,
+      "S0_switch_probability": 0.449861111111,
+      "S0_net_value_low_price": 0.148013888889,
+      "S0_net_value_high_price": -0.247986111111,
+      "S1_gross_value": -0.0,
+      "S1_switch_probability": 0.0,
+      "S1_net_value_low_price": -0.004,
+      "S1_net_value_high_price": -0.4
+    },
+    {
+      "paired_repeats_per_candidate": 4,
+      "target_episode_cost": 8,
+      "S0_gross_value": 0.178907072743,
+      "S0_switch_probability": 0.522656570451,
+      "S0_net_value_low_price": 0.170907072743,
+      "S0_net_value_high_price": -0.621092927257,
+      "S1_gross_value": 0.0,
+      "S1_switch_probability": 0.0,
+      "S1_net_value_low_price": -0.008,
+      "S1_net_value_high_price": -0.8
+    },
+    {
+      "paired_repeats_per_candidate": 8,
+      "target_episode_cost": 16,
+      "S0_gross_value": 0.196702736196,
+      "S0_switch_probability": 0.569106762412,
+      "S0_net_value_low_price": 0.180702736196,
+      "S0_net_value_high_price": -1.403297263804,
+      "S1_gross_value": 0.051368155412,
+      "S1_switch_probability": 0.072340990192,
+      "S1_net_value_low_price": 0.035368155412,
+      "S1_net_value_high_price": -1.548631844588
+    }
+  ],
+  "limitations": [
+    "The cheap price 0.001 is illustrative, not fitted or a claimed real API cost.",
+    "Reachable is not likely or well-powered; imperfect receipts may prevent switching.",
+    "B8 is provably inert for this S/prior; B32 and paired blocks permit but do not guarantee action.",
+    "Batch score assumes no free intermediate policy decisions; all episodes count."
+  ]
+}

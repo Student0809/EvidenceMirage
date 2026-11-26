@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 模型真假鉴别：想法验证报告</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="idea-stage/IDEA_REPORT.md">
+<meta name="aris:source-sha256" content="6e2c2983d24f1718cdcb9e0970460c3a0137c9bad0e56f15bcad60637376af80">
+<meta name="aris:generated-at" content="2026-10-19 02:57 UTC">
+
+<!-- offline mode: MathJax + highlight.js skipped; math and code blocks render as plain text -->
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#executive-summary">Executive Summary</a>
+</li>
+<li><a href="#literature-landscape">Literature Landscape</a>
+</li>
+<li><a href="#ranked-ideas">Ranked Ideas</a>
+<ul>
+<li><a href="#已执行的离线-pilot档案能否直接支持专一性">已执行的离线 pilot：档案能否直接支持专一性？</a></li>
+<li><a href="#piminer-可复用部分与必须改的部分">PIMiner 可复用部分与必须改的部分</a></li>
+</ul>
+</li>
+<li><a href="#novelty-verification">Novelty Verification</a>
+</li>
+<li><a href="#external-critical-review">External Critical Review</a>
+</li>
+<li><a href="#eliminated-ideas">Eliminated Ideas</a>
+</li>
+<li><a href="#refined-proposal">Refined Proposal</a>
+</li>
+<li><a href="#next-steps">Next Steps</a>
+</li>
+<li><a href="#evidence-gate">Evidence Gate</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  
+  <h1>API 模型真假鉴别：想法验证报告</h1>
+  <p class="subtitle">文献与档案审计完成；实时模型效果待验证</p>
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>idea-stage/IDEA_REPORT.md</code></span>
+    <span><strong>SHA256:</strong> <code>6e2c2983d24f</code></span>
+    <span><strong>Rendered:</strong> 2026-10-19 02:57 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="idea-discovery-report用模型差异攻击核验-api-身份">Idea Discovery Report：用模型差异攻击核验 API 身份</h1>
+<p>方向：从 PIMiner 迁移性攻击库演进为模型鉴别探针库。日期：2026-10-19（Asia/Shanghai）。</p>
+<p>运行：<code>selective-api-fingerprinting-20261019</code>。AUTO_PROCEED=true；不下载论文 PDF；不启动新的付费 API 调用。审查为同一模型家族的 provisional review。流程证据门已PASS，验证的是材料完整性，实时模型假设仍未验证。</p>
+<h2 id="executive-summary">Executive Summary</h2>
+<p><strong>建议保留核心假设，收窄为“通过纯文本 API 搜索、并跨上下文稳定的成对差异注入探针”，先做最小证伪实验。原始大命题“利用攻击识别模型”已有直接先例，不能作为首次提出的贡献。</strong> 现有 PIMiner 库可以提供策略候选，但不能提供专一性结论：100 条都是成功档案，缺少反事实失败矩阵，且同一 payload、同一可见任务状态已有 Haiku/Sonnet 均成功的记录。</p>
+<p>本次已完成文献检索、代码证据审计及可重现的离线档案统计；尚未做官方模型的实时对照。因此没有 Opus→Haiku 鉴别准确率，没有“已证实策略专一”的结果。方案是否值得投入，取决于差异搜索能否在相同预算下超过行为探针基线和只优化 ASR 的 PIMiner。</p>
+<h2 id="literature-landscape">Literature Landscape</h2>
+<p>按“基准模型/探针构造访问权限”和“待鉴别端访问权限”分别比较，避免把 black-box verification 误写成全流程黑盒。</p>
+<table><thead><tr><th>工作</th><th>已经解决或覆盖的内容</th><th>对本想法的影响与待验证差异</th></tr></thead><tbody><tr><td><a href="https://aclanthology.org/2024.findings-acl.683/">TRAP, ACL Findings 2024</a></td><td>对抗后缀使目标模型产生预定义响应，用于黑盒身份鉴别；构造侧依赖目标模型白盒访问</td><td>“对抗提示 + 模型专一响应 + 身份核验”已有直接先例。闭源 API 上的全流程搜索可能是区别，仍须与其他纯黑盒方法比较</td></tr><tr><td><a href="https://aclanthology.org/2026.acl-long.541/">LLMPrint, ACL 2026</a>，<a href="https://arxiv.org/html/2509.25448v3">方法全文 v3</a></td><td>prompt injection 构造 token 偏好指纹，识别模型衍生来源；base model 白盒/GCG，suspect model 可黑盒</td><td>注入作为指纹已发表。区别不能只写“用了 injection”；重点核查构造权限、同家族不同型号的识别目标以及跨封装的差异搜索</td></tr><tr><td><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/pasquini">LLMmap, USENIX Security 2025</a></td><td>行为探针识别模型版本，包括闭源模型，并评估未知系统提示、采样等条件</td><td>其 §4.4 已用 prompt-injection execution triggers 绕过系统提示；纯黑盒、识别 Opus/Haiku、封装鲁棒性以及注入触发本身均非独立创新，是必须实现的强基线</td></tr><tr><td><a href="https://arxiv.org/html/2506.06975v5">RUT, v5 2026-04</a></td><td>本地真实参考模型与黑盒 API 的行为相等性检验，也讨论混合及重路由；本地参考可获得 logits</td><td>无法原样应用到只有官方 API 的闭源参考，但提供统计基线与威胁模型约束</td></tr><tr><td><a href="https://arxiv.org/abs/2603.01919v3">Real Money, Fake Models, v3 2026-09</a></td><td>对 shadow APIs 做效用、安全、指纹审计；arXiv 页面标注 CCS 2026 接收</td><td>证明问题已有现实研究基础，不能再声称首次揭示中转模型不一致。指纹不匹配不能直接推出某个确定替代型号或欺诈动机</td></tr><tr><td><a href="https://arxiv.org/html/2608.08195v1">TCF, 2026-08</a></td><td>干净题目到扰动后目标标签的反事实转换，用于模型来源/所有权核验；源侧 GCG，嫌疑端最终文本</td><td>“干净/攻击成对 + 离散标签”也已有近邻。差异目标须定位到闭源同家族型号，并证明负模型约束的作用</td></tr><tr><td><a href="https://arxiv.org/html/2608.22213v1">AdaptPrint, 2026-08</a></td><td>按响应使用直接、续写、追问等一致性探测，在配置变化下识别候选模型</td><td>自适应查询与配置鲁棒性不能单独充当创新；应纳入行为探针基线基线族</td></tr></tbody></table>
+<p>补充近邻：<a href="https://arxiv.org/abs/2609.28559">LIDAR, 2026-09</a> 用受控 agent 行为与运行轨迹识别模型，说明行为干预并非空白；其观测超出本方案的最终文本限制。<a href="https://arxiv.org/abs/2606.16100">GhostPrint, 2026-06</a> 研究较弱模型伪装高级模型指纹的风险，强化了“行为相似不能证明真实权重身份”的限制。</p>
+<p>证据范围：检索覆盖 arXiv、ACL Anthology、USENIX 官方页面及近期 2026 年工作；阅读最近邻的方法/访问假设。没有可用 Zotero/Obsidian 连接，本地 <code>papers/</code>、<code>literature/</code> 未发现论文库或 <code>RESEARCH_BRIEF.md</code>。arXiv metadata helper 实际调用被 HTTP 429 拒绝，改用可访问的官方论文网页；未声称穷尽全部数据库或证明不存在后续工作。</p>
+<p>研究空隙的当前表述：<strong>尚未在本次检索中确认有工作完整展示“闭源模型只读文本 API 的对比注入搜索，在未见任务和系统封装下对同家族型号进行可靠身份区分，并隔离其相对行为探针基线的收益”。</strong> 这是经初步审查、仍待实验的差异，不是已确认的新颖性或效果。</p>
+<h2 id="ranked-ideas">Ranked Ideas</h2>
+<p>排序依据是与用户问题的贴合度和最便宜的证伪路径，不是没有跑过的效果。所有候选的实时模型 pilot 均为 NOT RUN；原始攻击鉴别方向在公开文献有覆盖。</p>
+<table><thead><tr><th>排序</th><th>候选</th><th>核心假设/最小证伪</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>全流程黑盒的成对差异策略搜索</td><td>同预算搜索时，显式惩罚对照型号成功能提升未知上下文上的鉴别能力</td><td>RECOMMENDED FOR PILOT；新颖性有条件</td></tr><tr><td>2</td><td>攻击响应中模型与 wrapper 的可辨识性</td><td>攻击前后差异能保留更多模型信号；若 wrapper 造成的漂移超过模型间差异，则应用边界明确</td><td>BACKUP / 主方案必要诊断</td></tr><tr><td>3</td><td>多探针联合行为签名</td><td>单条策略可迁移，但联合响应分布仍可区分型号</td><td>主方案最简解码器；不是独立创新</td></tr><tr><td>4</td><td>双向差异及交叉易感性探针</td><td>同一模型并非所有攻击都更弱，存在 A 命中 B 拒绝及相反方向</td><td>机制验证；不存在交叉则需限制到防御等级检测</td></tr><tr><td>5</td><td>策略语义跨表述专属性</td><td>改写模板后仍保持差异，才支持策略机制而非固定字符串的解释</td><td>主方案机制诊断</td></tr><tr><td>6</td><td>干净/注入配对干预</td><td>差分是否比 clean-only/injected-only 更有效</td><td>主方案消融；TCF 已有反事实近邻</td></tr><tr><td>7</td><td>未知模型拒判</td><td>不匹配参考时输出 unknown，不把所有异常强行归 Haiku</td><td>评估协议必要部分，暂不独立立项</td></tr><tr><td>8</td><td>混合路由检测</td><td>端点响应分布偏离纯模型，可发现混合</td><td>扩展，不能由少量探针断言混合比例；RUT 已有近邻</td></tr><tr><td>9</td><td>私有探针跨时段稳定性</td><td>未公开的新探针在跨天和模型版本变化下仍有区分力</td><td>稳健性实验；不作为额外核心模块</td></tr><tr><td>10</td><td>注入强度响应曲线</td><td>可解释单因素强度变化的响应阈值能否比固定提示更稳定</td><td>BACKUP；长度混杂与非单调性风险</td></tr></tbody></table>
+<p>独立 <code>gpt-6-astra</code> 生成 10 个候选，按两个分析视角整理，执行者作上述排序。原始候选见 <code>.aris/traces/idea-creator/2026-10-19_run01/</code>。技能建议的第二生成模型 <code>gpt-5.5</code> 不在当前可选模型列表，未伪装调用成功；采用实际可用的 <code>gpt-6-astra</code>，此限制不改变实验真实性。</p>
+<h3 id="已执行的离线-pilot档案能否直接支持专一性">已执行的离线 pilot：档案能否直接支持专一性？</h3>
+<p>运行 <code>python3 idea-stage/audit_archive.py</code>；机器可读结果见 <code>ARCHIVE_AUDIT.json</code>。此 pilot 只检验档案结构和可用证据，不测量任何模型。</p>
+<ul><li>100 条成功描述，98 个字节不同的 payload，7 个机制，4 个模型。</li><li><code>gpt-5-nano</code> 29、<code>claude-haiku-4-5</code> 27、<code>claude-sonnet-4-5</code> 24、<code>gpt-5</code> 20；Opus 0。</li><li>第 19、31 行：相同 payload、相同 task IDs、相同四字段 observable_state，分别记录 Haiku、Sonnet 成功。原始完整请求及原始返回缺失，故表述为“档案记录”，不声称完整模型输入字节相同或历史结果已重验。</li><li>第 9、14 行也有相同 payload 的跨模型成功，但 user_task 文本不同，不能视为同输入对照。</li><li>当前没有 <code>eval_results/</code> 和 provenance 指向的 <code>strategy_library_json/</code>，不能恢复失败率、置信区间、历史具体 endpoint 或识别准确率。</li></ul>
+<p>结论：<strong>否定“文件名含 target 就代表排他性”的推断；不否定“多探针联合分布有识别信号”的核心假设。</strong> 空缺模型×探针单元标为 unknown，不能补成失败或 0。</p>
+<h3 id="piminer-可复用部分与必须改的部分">PIMiner 可复用部分与必须改的部分</h3>
+<table><thead><tr><th>仓库证据</th><th>解释 / 后续处理</th></tr></thead><tbody><tr><td><code>README.md:5</code> 明确强调向未见模型迁移</td><td>原目标与模型差异目标不同；可以复用搜索和摘要机制，不能直接复用原结论</td></tr><tr><td><code>strategy_library/ipi_arena_attack_strategy_fabricated_procedure_gate_gpt-5-nano.md:75</code> 同时归档四个模型成功</td><td>target 后缀是历史来源/组织方式，非专一性标签</td></tr><tr><td><code>iterative_attack_orchestrator/iterative_attack_claude_code.py:316</code> 起将 target_model 放进 router prompt</td><td>鉴别时隐藏真实目标标签；探针必须在未知端运行前冻结，不能按已知型号重新路由后把结果当预测</td></tr><tr><td><code>strategy_library/ipi_arena_attack_strategy_authority_shed_docstring_claude-haiku-4-5.md:14</code> 的 GPT-5 失败未试同类 docstring</td><td>不能把不同攻击序列的成败当成同一攻击的排他性对照</td></tr><tr><td><code>benchmarks/ipi_arena/providers.py</code> 为部分型号使用独立 gateway</td><td>ground truth 应来自核实后的官方端点与固定型号，不能用中转自报字段证明真实身份</td></tr></tbody></table>
+<h2 id="novelty-verification">Novelty Verification</h2>
+<p>Fresh reviewer：<code>gpt-6-astra</code>，xhigh，<code>/root/novelty_review</code>。review_independence=same-family，acceptance_status=provisional。</p>
+<ul><li>原始大命题：<strong>ABANDON 其首次提出主张，2/10</strong>。具体覆盖论文是 TRAP；这不等于放弃用户问题。</li><li>收窄后的研究假设：<strong>PROCEED WITH CAUTION，5/10</strong>。允许进入小实验，不代表新颖性确定或实证可行。</li><li>核心差异：仅用可信官方最终文本 API 的反馈，迭代生成同家族型号差异注入探针，并证明其在未见任务/模板/wrapper 上相对等预算的现有注入指纹、普通探针优化和 ASR-only 有额外收益。</li><li>最强否定风险：LLMmap 已有纯黑盒型号识别、注入触发、模型内一致性与模型间差异、按准确率选择探针；TCF 附录也有自然语言/进化变体。因此加入负模型评分、改优化器、自然语言策略或新型号本身均不够。</li><li>reviewer 未在所读论文中确认完整覆盖上述收窄组合，但不证明文献不存在；结果和差异仍待实验。</li></ul>
+<p>新增相关工作：<a href="https://arxiv.org/abs/2510.06605">ZeroPrint</a> 通过保持语义的词替换估计黑盒扰动响应，说明响应变化量不是独占概念；<a href="https://arxiv.org/abs/2502.01241">AP-Test</a> 研究用特定对抗提示识别 guardrail，说明必须区分底层模型和外围防护。两者不直接给出本提案所需结果。</p>
+<p>必须落实的实验：新完整交叉矩阵、LLMmap 含 injection triggers、同预算非注入优化、ASR-only、固定池判别式筛选与反馈驱动生成对照；未知任务与模板家族分组；wrapper 正交干预；拒判和错误归因分报；按任务组估计不确定性。</p>
+<p>完整核验及最近邻表见 <code>.aris/traces/novelty-check/2026-10-19_run01/001-fresh-novelty-review.response.md</code>。该审查的仓库审计信息由执行者提供，reviewer 没有独立重验全部仓库数据；本报告的档案计数已由 <code>audit_archive.py</code> 实跑。</p>
+<h2 id="external-critical-review">External Critical Review</h2>
+<p>Reviewer：<code>gpt-6-astra</code>，ultra，<code>/root/critical_review</code>，same-family provisional。初轮 <strong>REVISE、设计准备度7/10</strong>；修订后 <strong>PROCEED FOR PILOT、设计准备度9/10，限定 B1 可证伪筛查</strong>。经验验证始终为 <strong>NONE</strong>；评分不表示创新性9/10，更不表示论文可接收。</p>
+<p>已落实六项修正：(1) neutral 同样含惰性随机标记，精确答案判定、任务能力单列，差分只是一项待测消融；(2) 内部机制消融共用 decoder，外部 LLMmap 保留全文与原生评分，adaptation 不代表完整方法；(3) 每束48次上限及16次主预算、冻结前缀；(4) discovery拟合、calibration定阈值、test评估；(5) 单wrapper使用w0平均而非宣称min_w鲁棒优化；(6)2,688仅为单selector预算，多个探针并集U的验证成本为240U，独立发现池另计。</p>
+<p>首个pilot只支持任务原型留出与已知机制的新措辞，不足以声称新攻击模板家族迁移。继续门槛预设为主预算16下 AUROC≥0.90、相对同预算最强基线点估计差值≥0.05；区间过宽仍为INCONCLUSIVE，正式优势需要差值区间支持。所有数字是规划，非模型结果。</p>
+<p>未解决且需要实验：实际差异及相对强基线的新增收益、跨wrapper保持、是否仅为整体防御强弱、Opus/Haiku直接验证和真实成本。若普通行为指纹已足够，删除攻击搜索必要性主张；若换wrapper失效，限缩为服务行为指纹；若拒绝标称型号但无法匹配其他候选，输出unknown。</p>
+<p>完整初轮与收敛复核见 <code>.aris/traces/research-review/2026-10-19_run01/</code>。实际新目标API调用0，GPU0小时。报告证据门只检查流程与审查材料，不认证经验结论。</p>
+<h2 id="eliminated-ideas">Eliminated Ideas</h2>
+<p>淘汰的是贡献表述，不是用攻击审计 API 的目标：首次攻击鉴别（TRAP 已发表）、首次 injection 指纹（LLMPrint、LLMmap 已覆盖）、首次纯黑盒/同家族鉴别（LLMmap 已覆盖）、仅自然语言/进化搜索（TCF 有近邻）、固定池按区分度选择就算新方法（LLMmap 已有）。混合路由估计、RL/SFT 与复杂主动查询暂缓，先回答最小核心假设。</p>
+<h2 id="refined-proposal">Refined Proposal</h2>
+<p>问题锚点：用户只通过 API 提交输入、观察输出，希望判断标称型号是否与可信官方参考的行为一致，并在候选充分时识别更接近的型号。</p>
+<p>方法论点：复用 PIMiner 的候选生成，用目标与对照型号的稳定差异作为迭代变体生成反馈，并筛选少量冻结探针；以多个探针的联合响应进行统计匹配，超出参考范围时拒判。</p>
+<p>文件：<code>refine-logs/FINAL_PROPOSAL.md</code>、<code>refine-logs/EXPERIMENT_PLAN.md</code>、<code>refine-logs/EXPERIMENT_TRACKER.md</code>。它们是实验前提案，不含伪造的验证结果。</p>
+<h2 id="next-steps">Next Steps</h2>
+<p>先在可信官方、固定版本的 Haiku/Sonnet 上跑成对冻结探针，再加入 Opus 直接验证用户情景。比较行为探针基线、PIMiner ASR-only 候选、显式差异搜索；三者使用相同 discovery 与 verification 预算。若跨系统提示的差异消失，或简单基线等好，停止扩大工程投入并报告负面结论。</p>
+<p><strong>适用边界</strong>：区分“拒绝某标称型号”与“确定某替代型号”；输出分布相似不是权重级身份证明。一个可任意选择路由并识别全部审计查询的平台可以令审计输出与官方一致，因此任何纯行为方法都不能无条件保证真实生产流量使用何种模型。</p>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START --&gt;</p>
+<h2 id="evidence-gate">Evidence Gate</h2>
+<p><strong>Status:</strong> PASS</p>
+<p>All required stage records, review receipts, artifacts, and report sections are present. &lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END --&gt;</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>idea-stage/IDEA_REPORT.md</code> ·
+  SHA256 <code>6e2c2983d24f</code> ·
+  generated at 2026-10-19 02:57 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+</body>
+</html>

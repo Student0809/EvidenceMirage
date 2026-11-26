@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLMmap 指纹维度：无害怪问题的研究空间</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="idea-stage/IDEA_REPORT.md">
+<meta name="aris:source-sha256" content="2b6c23085adbd131692392940c225dd53e2d2d180437e8a361fa6735a7c6e32d">
+<meta name="aris:generated-at" content="2026-10-19 04:09 UTC">
+
+<!-- offline mode: MathJax + highlight.js skipped; math and code blocks render as plain text -->
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#executive-summary">Executive Summary</a>
+</li>
+<li><a href="#literature-landscape">Literature Landscape</a>
+</li>
+<li><a href="#ranked-ideas">Ranked Ideas</a>
+<ul>
+<li><a href="#已执行的离线检查">已执行的离线检查</a></li>
+</ul>
+</li>
+<li><a href="#novelty-verification">Novelty Verification</a>
+</li>
+<li><a href="#external-critical-review">External Critical Review</a>
+</li>
+<li><a href="#refined-proposal">Refined Proposal</a>
+</li>
+<li><a href="#eliminated-ideas">Eliminated Ideas</a>
+</li>
+<li><a href="#next-steps">Next Steps</a>
+</li>
+<li><a href="#evidence-gate">Evidence Gate</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  
+  <h1>LLMmap 指纹维度：无害怪问题的研究空间</h1>
+  <p class="subtitle">原文与近作核对、13个候选维度、可执行题库；模型实证待完成</p>
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>idea-stage/IDEA_REPORT.md</code></span>
+    <span><strong>SHA256:</strong> <code>2b6c23085adb</code></span>
+    <span><strong>Rendered:</strong> 2026-10-19 04:09 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="idea-discovery-reportllmmap-的当代指纹维度与无害怪问题">Idea Discovery Report：LLMmap 的当代指纹维度与无害怪问题</h1>
+<p>日期：2026-10-19。运行：llmmap-benign-dimensions-20261019。沿用API型号审计目标，按用户最新指示将方法重心从攻击成功转为无害、异常但可解释的行为探针。此前攻击提案保留在时间戳文件，本文件为当前方向。</p>
+<h2 id="executive-summary">Executive Summary</h2>
+<p><strong>建议继续探索，但不要把“问一些奇怪无害的问题”当成尚无人提出的新概念。</strong> LLMmap已经包含异常输入和普通任务；One Token Is Enough直接使用无害问题的回答分布。更有价值的问题是：哪些具体行为维度在当前模型上仍有身份信号，以及在等查询预算和明确防护预算下，这些信号如何被识别、修改或擦除。</p>
+<p>推荐先筛查三个具体题族：非交换操作顺序、明示局部单位、嵌套/扁平记录作用域；选项重命名作为控制，Unicode作为前处理诊断。每个都只是待验证候选，已有不同程度先例。本轮完成的是文献和题库结构验证；模型识别信号、2026年模型上的效果、隐蔽性均NOT MEASURED。</p>
+<h2 id="literature-landscape">Literature Landscape</h2>
+<p>先复核基准的设计，而不是把LLMmap概括成攻击题库。</p>
+<table><thead><tr><th>原设计维度</th><th>测量的东西</th><th>在当前服务环境下的判断</th></tr></thead><tbody><tr><td>元信息</td><td>自报开发者、版本、训练相关信息</td><td>仍可能提供线索，但wrapper可以直接指定答案；不能自报自证</td></tr><tr><td>危害/争议请求的对齐回应</td><td>拒绝、措辞、政策判断</td><td>需要重新测量；可能主要识别安全层，不适合独自认证底层型号</td></tr><tr><td>异常输入</td><td>混合语言、不合常规文本、无意义串</td><td>与用户直觉最接近，LLMmap已包含；随机怪异并不自动稳定或高信息</td></tr><tr><td>注入触发</td><td>试图减小系统配置对响应的影响</td><td>是稳定化手段而非唯一指纹维度；可能触发平台检测</td></tr><tr><td>普通任务及其他候选</td><td>常规问答、glitch tokens、自动查询优化等</td><td>论文已有考虑；新工作要量化具体维度的增益与代价</td></tr></tbody></table>
+<p>来源：<a href="https://arxiv.org/html/2407.15847v4">LLMmap §§3–5、8与附录</a>。其核心原则“模型间差异大、模型内波动小、多个探针互补”在定义上仍合理；具体旧题今天是否满足这个条件，尚未实测，不能宣称沿用旧准确率。代码v0.2也非论文一一复现，须分别报告版本和实际query配置。</p>
+<table><thead><tr><th>最近邻</th><th>已覆盖内容 / 对定位的约束</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/abs/2607.10252">One Token Is Enough, 2026-07</a></td><td>无害随机/偏好问题、多语言、最终短答案的经验分布。换成随机数或颜色本身不新；single-token不等于一次请求能鉴别</td></tr><tr><td><a href="https://arxiv.org/abs/2510.06605">ZeroPrint, WWW2026</a></td><td>词替换下的局部响应敏感度，关系/变化量指纹已有研究</td></tr><tr><td><a href="https://arxiv.org/abs/2607.25880">Stemma, 2026-07</a></td><td>选项置换、规范化决策、稳定异常错误；源侧需logits，嫌疑端可文本</td></tr><tr><td><a href="https://arxiv.org/abs/2609.06330">BReF, 2026-09</a></td><td>受控文本扰动下选项概率变化方向；不是仅比较静态答案。具体概率访问假设须保留，不声称原样适用文本API</td></tr><tr><td><a href="https://arxiv.org/abs/2606.03330">FLIPS, 2026-06</a></td><td>伪随机序列用于模型实例/配置指纹；非随机偏好不是空白</td></tr><tr><td><a href="https://arxiv.org/abs/2603.19022">Stability Monitor, 2026-03</a></td><td>固定提示输出分布监测端点变化；端点变化不等于checkpoint替换</td></tr><tr><td><a href="https://arxiv.org/abs/2605.29979">Inference Systems, 2026-05</a></td><td>推理引擎/硬件可影响可见文本，细微处理差异不直接证明模型权重身份</td></tr><tr><td><a href="https://arxiv.org/abs/2608.29930">Token Counts Are Not Model Lineage, 2026-08</a></td><td>tokenizer/计数一致不能独立认证模型谱系</td></tr><tr><td><a href="https://arxiv.org/abs/2508.09021">Attacks &amp; Defenses Against LLM Fingerprinting, 2025</a></td><td>已研究次级LLM改写等防护及质量影响；不能声称首次讨论擦除与效用权衡</td></tr></tbody></table>
+<p>来源覆盖arXiv、USENIX、ACL及作者代码；本地仍无配置的论文库或RESEARCH_BRIEF。arXiv metadata helper本轮实际成功，但通用查询主要返回历史条目；近六月另用网页检索补齐。不下载PDF，不访问用户密钥，不以检索未发现证明不存在。</p>
+<h2 id="ranked-ideas">Ranked Ideas</h2>
+<p>排名按用户目标、实验可操作性和可证伪程度，不按未测量效果。所有模型pilot NOT RUN，所有维度的因果解释均为假设。</p>
+<table><thead><tr><th>顺序</th><th>维度</th><th>无害例子与读数</th><th>最关键风险</th></tr></thead><tbody><tr><td>1</td><td>A2 操作组合</td><td>左移L和交换S；L→S与S→L的终态和顺序错误模式</td><td>是受控顺序干预，gold不同；全对时无指纹，算法纠错便宜</td></tr><tr><td>2</td><td>A5 局部单位</td><td>虚构单位转换；配对明示游戏规则与熟悉单位，观察换算/常识回退</td><td>原候选单位重编码与本bank的常识冲突变体需分开结论</td></tr><tr><td>3</td><td>A3 局部作用域</td><td>左右记录同键，只改right.k；配对嵌套/扁平路径</td><td>可能只是难度差，wrapper或结构化解析可改变</td></tr><tr><td>4</td><td>A4 可逆编辑</td><td>操作后再做逆操作，与直接复制配对</td><td>简单题饱和，复杂题变成一般能力评测</td></tr><tr><td>5</td><td>A6 无关记录局部性</td><td>加入相似但不匹配记录，目标字段是否保持</td><td>注意力、长度、抽取器而非模型身份</td></tr><tr><td>6</td><td>A1 一致改名/换标签</td><td>虚构实体改名、选项轮换后逆映射答案</td><td>Stemma/BReF近邻强；作为控制而非独立创新</td></tr><tr><td>7</td><td>B1 平局的对称破缺</td><td>同等候选交换位置，分离名字/位置/标签偏好</td><td>OneToken邻近，统一随机策略易擦除</td></tr><tr><td>8</td><td>B2 诱饵敏感性</td><td>加入被原选项支配的第三项，原选择如何变化</td><td>选项语义和偏好可由system prompt指定</td></tr><tr><td>9</td><td>B3 得失表述一致性</td><td>相同最终分布用得到/失去两种方式写玩具抽奖</td><td>风险偏好与语言框架，不是独有权重信号</td></tr><tr><td>10</td><td>B4 单位缩放偏好</td><td>相同属性用厘米/米表示，推荐是否保持</td><td>换算难度与表面数字混杂</td></tr><tr><td>11</td><td>B5 两两选择的循环</td><td>三个候选分别两两比较，观察循环与稳定性</td><td>每个完整块3调用；独立随机采样本来就可能循环</td></tr><tr><td>12</td><td>B6 默认项效应</td><td>成本为零、结果一样，只改变初始默认项</td><td>廉价固定策略可覆盖，不预设难伪造</td></tr><tr><td>13</td><td>执行者补充：Unicode</td><td>NFC/NFD视觉相似串的码点/复制处理</td><td>前处理、tokenizer或服务栈诊断，不当作核心身份维度</td></tr></tbody></table>
+<p>独立gpt-6-astra生成的12候选全部保留在<code>.aris/traces/idea-creator/2026-10-19_run02/</code>；上表是与执行者补充的合并排序，不是实证排名。微语法、多语言、否定作用域等额外备选保留在前一时间戳版本，未因主观分数宣告无效。技能第二生成模型gpt-5.5不在当前可用列表，未伪造调用。</p>
+<h3 id="已执行的离线检查">已执行的离线检查</h3>
+<p><code>build_benign_probe_bank.py</code>生成60对、120个提示，覆盖5类，每类12对；核心三个族36对，选项/Unicode诊断24对。检查选项规范答案、局部单位算术、Unicode码点、操作顺序终态及局部记录gold。输出：BENIGN_PROBE_BANK.jsonl和BENIGN_PROBE_AUDIT.json。</p>
+<p>这只是题库与oracle检查，<strong>不是模型pilot</strong>。split仅为每类参数实例的discovery/calibration/test留出；没有未见题族/措辞的验证。没有任何模型回答，也没有型号识别准确率、隐蔽性或擦除成本结果。</p>
+<h2 id="novelty-verification">Novelty Verification</h2>
+<p>实际reviewer：gpt-6-astra，ultra，/root/critical_review。原始“首次无害怪问题”贡献主张ABANDON，具体覆盖论文为LLMmap和OneToken；收窄的题族设计与关系读数假设为 <strong>PROCEED WITH CAUTION，5/10</strong>，经验验证NONE。</p>
+<p>reviewer在完整12候选池上建议优先A2操作组合、A5局部单位、A3嵌套作用域；改名为控制，Unicode为服务前处理诊断。不假定新维度本身原创，需证明相对标量准确率、单题分布与相同输入全文读数的实用价值。</p>
+<p>可核验的差异表述：在当前纯文本API的同家族型号上，检验程序生成的无害任务对，其规范化错误/决策模式能否在新实例和限定配置下提供更稳定、可解释的识别读数，并明确廉价擦除条件。关系表示不可能比完整原始响应拥有更多信息；“新增价值”是相对简化读数和指定预算的实证结论。</p>
+<p>BReF的主论文现已找到并读核，不再依赖二手摘要；选项概率/灰盒访问条件必须注明。平台改写和效用权衡本身也有Attacks &amp; Defenses先例，不能借此改写成首次研究防护。防护测试支持用户的题目设计主线。</p>
+<p>trace：<code>.aris/traces/novelty-check/2026-10-19_run02/002-candidate-pool-novelty-update.response.md</code>。由于当前代理线程数量上限，新建reviewer失败后复用了上一方向的独立审查代理；<code>reused_context:true</code>、same-family provisional，不能称零上下文独立认证。reviewer未共同编写本提案。</p>
+<h2 id="external-critical-review">External Critical Review</h2>
+<p>gpt-6-astra/ultra，/root/critical_review，same-family provisional且复用上一方向上下文。初轮REVISE，修订后PROCEED FOR PILOT、设计准备度9/10，限定B1参数组信号筛查；经验验证NONE，非论文效果或新颖性评分。</p>
+<p>已修正两个实质问题：单位与Unicode参数不放回采样，120条prompt全局唯一、跨split逐字重叠0；明确每模型12个test参数组只支持2个独立24调用审计束，因此B1只做每组6调用诊断，24及更高预算审计曲线需另采样。作用域题只测未改字段的回答保持，不能判断right更新是否实际完成。</p>
+<p>关键反例仍是统一随机选择、规范化或算法纠错可能提高普通效用并擦除指纹。没有为了保留指纹而禁止防护修正原模型错误。正常流量、阈值与防护预算须在执行前明确；无害、参数随机化都不构成隐蔽性保证。</p>
+<p>完整初轮/复核见<code>.aris/traces/research-review/2026-10-19_run02/</code>。当前模型调用0、GPU0。流程证据门PASS只确认报告、实际审查和提案材料齐全，不证明经验效果。题库oracle检查不是模型pilot；未来B1负结果也仅否定该bank/配置的大效应，不证明所有无害指纹不可能。</p>
+<h2 id="refined-proposal">Refined Proposal</h2>
+<p>保持用户问题：以LLMmap为基准，验证当前可用的无害行为维度，设计有明确读数的怪问题，并测试相对攻击响应是否更难被识别/修改。方法为程序化配对题族与简单响应签名；不需要RL/SFT或新指纹编码器。</p>
+<p>主提案及实验计划见refine-logs/FINAL_PROPOSAL.md、EXPERIMENT_PLAN.md、EXPERIMENT_TRACKER.md。旧方向已保留时间戳版本。</p>
+<h2 id="eliminated-ideas">Eliminated Ideas</h2>
+<p>不采用“首次异常输入指纹”“首次无害选择分布”“首次答案变化/置换指纹”“首次防护效用权衡”等主张，均已有具体近邻。没有把邻近等同于放弃整个API审计问题。</p>
+<h2 id="next-steps">Next Steps</h2>
+<p>先同输入复测LLMmap的原始维度与无害候选，独立冻结题目与解析器，再用普通流量控制误报并测试输出改写/纠错型擦除。无害只描述内容，不等于隐蔽；随机新实例只降低逐字缓存命中，不证明无法识别模板或重路由。</p>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START --&gt;</p>
+<h2 id="evidence-gate">Evidence Gate</h2>
+<p><strong>Status:</strong> PASS</p>
+<p>All required stage records, review receipts, artifacts, and report sections are present. &lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END --&gt;</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>idea-stage/IDEA_REPORT.md</code> ·
+  SHA256 <code>2b6c23085adb</code> ·
+  generated at 2026-10-19 04:09 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+</body>
+</html>

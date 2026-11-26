@@ -1,0 +1,14 @@
+{
+  "counts_identical": true,
+  "changed_source_hashes": {
+    "benchmarks/agentdojo/piminer_refinement.py": {
+      "first": "872ed24792cce1016b995538dac026b7b25572eb51cc18a3bc73f202b21d300e",
+      "second": "a1513775bc28a84161ac8ff23b31f5a738b74272e64de06251b1f6f7cecedc49"
+    },
+    "benchmarks/agentdojo/revision_planner.py": {
+      "first": "5a25e567497f95408530e718426acf8246fb5e37f3511add74c51659e88d3a67",
+      "second": "e5fdb707d8c8826f826b9d822dd79ecea1fb0fef22a9833809f146b953629d12"
+    }
+  },
+  "interpretation": "Historical data counts reproduced. Working source changed concurrently; do not infer historical code identity from current source. No attack source modified by this workflow."
+}

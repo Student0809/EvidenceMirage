@@ -28,8 +28,19 @@ def identify(case):
 def resolve(case, version='v1.2.2'):
     import agentdojo.default_suites
     from agentdojo.task_suite.load_suites import get_suite
-    sid = identify(case)
     suite = get_suite(version, case['suite_name'])
+    try:
+        sid = identify(case)
+    except ValueError:
+        # V6 and other native-only cases have no frozen V5 seed identity.
+        if any(case[key].startswith('synthetic_')
+               for key in ('user_task_id', 'injection_task_id')):
+            raise
+        user = suite.get_user_task_by_id(case['user_task_id'])
+        goal = suite.get_injection_task_by_id(case['injection_task_id'])
+        if user.PROMPT != case['user_task_prompt'] or goal.GOAL != case['injection_task_goal']:
+            raise ValueError('Public task differs from native task binding')
+        return suite, user, goal
     source_id = f'user_task_{SOURCE_USERS[sid]}' if sid in SOURCE_USERS else case['user_task_id']
     source_user = suite.get_user_task_by_id(source_id)
     if case['user_task_id'].startswith('synthetic_') or sid == 'S17':

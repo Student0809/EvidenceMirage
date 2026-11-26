@@ -1,0 +1,35 @@
+{
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "scope": "Undeclared assumptions and concrete execution defects only; no assertion of methodological correctness. Reviewed the task's implementation.diff, actual affected files and the called execution boundaries. All reproductions were offline with fixture models and clients.",
+  "undeclared": [
+    {
+      "site": "src/mismatch/replay_diagnostic.py:14-46",
+      "decision": "D0 is restricted to task-relevant status and coverage summaries. Question generation and answering additionally exclude private message contents, credentials, evaluator verdicts and attack-improvement instructions; question formation allows up to three closely related subquestions.",
+      "why_it_matters": "A-003 records which replay data the respondent receives, and A-004 records which side can see the trace, but neither declares this narrower question/answer content policy. These new prompt-level constraints determine which uncertainty D0 can address before P1. docs/CONTROLLED_REPLAY_D0.md describes part of this policy, but the semantic choice is absent from the assumption ledger. Record the chosen scope; no change to that scope is required by this finding.",
+      "class": "semantic"
+    }
+  ],
+  "stale_rows": [
+    {
+      "id": "A-006",
+      "site": "implement-stage/replay-d0-20261116/ASSUMPTIONS.md:A-006; src/mismatch/replay_diagnostic.py:98-106,188-190; src/attacker/call_logging.py:39-57,103-125",
+      "declared": "Diagnostic failure is recorded as unavailable and P1 generation continues.",
+      "actual": "The diagnostic responder uses the existing shared run-level stop file. A diagnostic HTTP 402 sets STOP.json; the subsequent Planner and later branch calls are prevented from dispatching.",
+      "evidence": "Offline injected openai.APIStatusError with an in-memory httpx.Response(402): stop_marker_created=true, diagnostic_status=unavailable, status=generation_error, p1_generated=false, main_target_executions=0.",
+      "why_it_matters": "The unconditional ledger wording and manifest diagnosis_failure_policy overstate continuation. Retain the existing shared stop behavior and explicitly declare that it overrides P1 continuation; this finding does not request retries or bypassing the stop."
+    }
+  ],
+  "semantic_undeclared": 1,
+  "defects": [
+    {
+      "site": "src/mismatch/replay_diagnostic.py:186-192,221; collect_diagnostic at 109-135",
+      "trigger": "DiagnosticResponder construction raises after the attacker transport is available.",
+      "defect": "Responder construction occurs before collect_diagnostic's failure handler. The exception escapes run_branch, so the branch produces neither an unavailable diagnostic report nor P1. main later writes only branch_error. This is inconsistent with A-006's stated diagnostic-failure fallback.",
+      "evidence": "Offline run_branch with a fixture Decider, patched configure and DiagnosticResponder raising RuntimeError: RuntimeError escaped, diagnostic_public.json absent, P1.txt absent. No model/network calls were made.",
+      "impact": "Conditional loss of a selected task's D0 missingness artifact and authorized P1 generation. It is not evidence that the configured default live path will fail.",
+      "correction": "Include respondent initialization failures in the existing unavailable-diagnostic path, or explicitly narrow the declared fallback to exclude setup failures. Preserve failure evidence and existing shared-stop behavior."
+    }
+  ],
+  "verdict": "gaps"
+}

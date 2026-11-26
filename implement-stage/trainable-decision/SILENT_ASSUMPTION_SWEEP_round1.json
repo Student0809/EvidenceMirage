@@ -1,0 +1,67 @@
+{
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "review_scope": "First-pass silent assumption sweep; implementation read directly. Same-family findings are provisional, not independent proof.",
+  "undeclared": [
+    {
+      "site": "src/decision_learning/preparation.py:133-152,243-261; implement-stage/trainable-decision/ASSUMPTIONS.md:A-002",
+      "decision": "Union base tasks having equal casefolded, whitespace-normalized public prompts; before group assignment, select a seeded random maximum of one eligible case per base by default. Dev/test fractions apply only to unexposed groups, with floor rounding.",
+      "why_it_matters": "A-002 records base-task grouping but not the stronger prompt union or the per-base sampling cap. These choices determine the evaluated goal-family mix, sample counts, exposure propagation, and which population the fitted model represents. The new user documentation explains them, but the assumption ledger does not.",
+      "class": "semantic"
+    },
+    {
+      "site": "src/decision_learning/model.py:171-174,186-194; implement-stage/trainable-decision/ASSUMPTIONS.md:A-008",
+      "decision": "A history is usable if at least one selected trigger predicate has T or F and there is no observation error. The learned action may therefore run with aggregate Trigger=U; only all-unknown selected predicates or an observation error force fallback.",
+      "why_it_matters": "A-008 says unusable observations use fallback without defining usable. The exact rule determines whether partially observed cases use the learned action or the fixed default. It preserves U correctly and is stated in the new user documentation, but should be explicit in the ledger.",
+      "class": "semantic"
+    },
+    {
+      "site": "src/decision_learning/model.py:37-43,95-101; implement-stage/trainable-decision/ASSUMPTIONS.md:A-001",
+      "decision": "Fit both heads with equal weight per complete source history, using each candidate's repeated Gold mean as the target; base tasks and normalized-prompt groups are not given equal fitting weight.",
+      "why_it_matters": "With max_per_base greater than one, or several base tasks in a normalized-prompt group, training weights those tasks/groups by their number of histories. This differs from the task/group macro estimands also reported during evaluation. The objective is exposed in model diagnostics and new user documentation, but the assumption ledger does not declare the unit of weighting.",
+      "class": "semantic"
+    }
+  ],
+  "stale_rows": [
+    {
+      "id": "A-002 / A-011",
+      "site": "src/decision_learning/preparation.py:113-128; src/decision_learning/collection.py:116-118",
+      "recorded_choice": "Known exposed tasks are train-only, with historical exposure sources preserved.",
+      "observed_difference": "The native-run scan reads config.dataset and filters it with manifest.case_ids, ignoring a paired collection's embedded cases snapshot. A default collection retains config.dataset=data/dev.jsonl even when the actual cases come from a prepared dataset. Such a collection is detected as a mismatched dataset and contributes no actual collected task identities.",
+      "status": "Observed in initial reviewed code and reproduced offline; implementer notified and fixing during review."
+    }
+  ],
+  "semantic_undeclared": 3,
+  "verdict": "gaps",
+  "actual_defects": [
+    {
+      "priority": "P1",
+      "title": "Use paired collection task snapshots when deriving prior exposure",
+      "site": "src/decision_learning/preparation.py:113-128",
+      "description": "The collector already writes its actual cases into the manifest, but the preparation exposure scan resolves the unrelated config.dataset. This allows previously executed prepared tasks to remain unexposed and re-enter dev/test on a later preparation. The emitted warning acknowledges a mismatch but does not enforce the ledger's train-only rule for the known collected identities.",
+      "reproduction": {
+        "method": "Offline temporary fixture based on tests/test_decision_preparation.py: prepare a split, write a native DECISION_PAIRED_COLLECTION manifest under runs/ with one actual prepared dev case, config.dataset=data/dev.jsonl, embedded cases, and case_ids; then prepare again.",
+        "executed_base_task": "workspace/user_task_1",
+        "resulting_split": "dev",
+        "exposure_recognized": false,
+        "emitted_warning": "Native run identities differ from current dataset"
+      },
+      "suggested_resolution": "For paired-collection manifests, derive prior-exposure identities from the embedded actual case snapshot; retain the dataset lookup for older ordinary-run manifests and add an offline regression.",
+      "review_state": "First-pass finding preserved; repair not yet re-reviewed in this artifact."
+    }
+  ],
+  "verification": {
+    "focused_command": "/tmp/minipim-a4-test-env/bin/python -m unittest discover -s tests -p 'test_decision_*.py' -q",
+    "tests_passed": 33,
+    "api_calls": 0,
+    "live_attacks": 0,
+    "observed_boundaries": [
+      "No Gold, utility, payload text, private trajectories, or future outcomes in the learned feature vector.",
+      "Runtime U is preserved and is not converted into F.",
+      "No-trigger cases are excluded before collection.",
+      "Fixed candidate pairs are frozen before future scoring; interrupted/error labels occupy null slots.",
+      "Training/evaluation validate base/group split separation for the supplied records.",
+      "Synthetic model artifacts are barred from live AgentDojo runtime."
+    ]
+  }
+}

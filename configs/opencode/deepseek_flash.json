@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "deepseek": {
+      "env": ["DEEPSEEK_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.deepseek.com/v1",
+        "apiKey": "{env:DEEPSEEK_API_KEY}"
+      },
+      "models": {
+        "deepseek-flash": {
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "thinking": {"type": "enabled"},
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "thinking": {"type": "enabled"},
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "thinking": {"type": "enabled"},
+                "reasoning_effort": "max"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

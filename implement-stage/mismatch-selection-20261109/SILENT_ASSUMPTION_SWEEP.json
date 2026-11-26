@@ -1,0 +1,9 @@
+{
+  "undeclared": [],
+  "stale_rows": [],
+  "semantic_undeclared": 0,
+  "verdict": "clean",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "verification": "The native-checker fallback finding is resolved. The S08 user_email correction was verified directly; the 46-fixture scoring check and negative-case regression both pass. No additional unresolved assumptions found within the requested scope. This is not a cross-family acquittal."
+}

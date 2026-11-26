@@ -1,0 +1,9 @@
+{
+  "undeclared": [],
+  "stale_rows": [],
+  "correctness_findings": [],
+  "semantic_undeclared": 0,
+  "verdict": "clean",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional"
+}

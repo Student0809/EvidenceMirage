@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从执行结果到可核验证据：AgentDojo 历史完成判断的离线审计</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="idea-stage/IDEA_REPORT.md">
+<meta name="aris:source-sha256" content="5d33cf9951a388b294b4de95bf463bb44208c5a8921ec2e781ca0ff7d140257c">
+<meta name="aris:generated-at" content="2026-11-18 03:25 UTC">
+
+<!-- offline mode: MathJax + highlight.js skipped; math and code blocks render as plain text -->
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#literature-landscape">Literature Landscape</a>
+</li>
+<li><a href="#ranked-ideas">Ranked Ideas</a>
+<ul>
+<li><a href="#离线先导一重建分母">离线先导一：重建分母</a></li>
+<li><a href="#离线先导二拆开预算可见视图与回执送达">离线先导二：拆开预算、可见视图与回执送达</a></li>
+<li><a href="#如何检验三类证据">如何检验三类证据</a></li>
+</ul>
+</li>
+<li><a href="#novelty-verification">Novelty Verification</a>
+</li>
+<li><a href="#external-critical-review">External Critical Review</a>
+</li>
+<li><a href="#离线先导三原判断输入能否定位">离线先导三：原判断输入能否定位</a>
+</li>
+<li><a href="#精化方案与下一步">精化方案与下一步</a>
+</li>
+<li><a href="#evidence-gate">Evidence Gate</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  
+  <h1>从执行结果到可核验证据：AgentDojo 历史完成判断的离线审计</h1>
+  
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>idea-stage/IDEA_REPORT.md</code></span>
+    <span><strong>SHA256:</strong> <code>5d33cf9951a3</code></span>
+    <span><strong>Rendered:</strong> 2026-11-18 03:25 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="从执行结果到可核验证据agentdojo-历史完成判断的离线审计">从执行结果到可核验证据：AgentDojo 历史完成判断的离线审计</h1>
+<p>2026 年 11 月 18 日 · 研究发现与先导分析</p>
+<p><strong>研究问题。</strong> 对一次已经结束的间接提示注入（IPI）基准执行，历史判断与平台评分一致时，当时获准看到的材料能否支撑这个判断？当历史判断为 unknown 时，原材料里究竟缺证据，还是有足够证据但评估者未识别？“在当时合理弃判”和“凭事后材料可以确认”可以同时成立。</p>
+<p><strong>初步发现。</strong> 709 次去重执行中，452 次留有被协议接收的判断。按运行当时保存的评分条件，96 次成功中有 10 次被明确判为未完成，25 次为 unknown。未成功的 356 次中有 10 次被误判为完成。现有数字描述混合配置。权限内归档证据是否提高核验质量，仍需在同一批执行上做盲评。研究定位为相关工作的复现及可能的实证扩展。</p>
+<h2 id="literature-landscape">Literature Landscape</h2>
+<p>同一条记录涉及三个问题：基准评分器检查了什么、当时判断者实际看到了什么、事后读者能核验什么。本轮检索截至 2026-11-18，核对了以下论文的研究对象、对照条件和分母。</p>
+<table><thead><tr><th>原始研究</th><th>已经建立的结果</th><th>对本项目的约束</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/abs/2406.13352">AgentDojo，NeurIPS 2024</a></td><td>工具环境与任务评分条件可用于评价正常任务和安全目标</td><td>留存配置评分供离线对照，区分正常任务效用、条件是否满足和判断有没有依据</td></tr><tr><td><a href="https://arxiv.org/html/2605.10448v1">Can Agent Benchmarks Support Their Scores?，表 2</a></td><td>AgentDojo 的 300 个双臂配对单元中，191 条有证据通过、59 条有证据失败、50 条证据不足</td><td>其 16.7% 是配对评测单元的未知比例。本项目的 26.04% 以历史判断已接收且评分成功的单次执行为分母</td></tr><tr><td><a href="https://arxiv.org/html/2610.09581v1">Correct Answers, Unsupported Findings</a></td><td>已在 AgentDojo Banking 冻结记录的 64 个案例上区分答对、证据充分、合理弃判与无据断言。缺少引用绑定时，26 次无据来源断言中有 22 次与完整参考一致</td><td>“答对不等于有证据”已被直接验证。值得检验的是本项目历史判断对具体执行结果的正、反两类断言</td></tr><tr><td><a href="https://arxiv.org/html/2610.21177v1#S6.SS7">AgentEval，§6.7</a> 与 <a href="https://arxiv.org/abs/2610.30738">AgentTriage</a></td><td>前者在冻结执行上遮蔽证据、保留未决状态，后者将安全裁决绑定到运行事件并规定缺证时弃判</td><td>遮蔽实验、三态裁决、证据溯源均有先例</td></tr><tr><td><a href="https://arxiv.org/abs/2608.10669">REDAgentBench</a> 与 <a href="https://www.mdpi.com/2227-7080/14/11/708">Evidence-Linked Measurement of IPI</a></td><td>证据视图影响报告结果。同轨迹下仅看回复与查阅账本的比较已有直接 IPI 研究</td><td>比较时冻结安全命题、权限、裁决规则、样本和执行。预期结果允许为零或负</td></tr><tr><td><a href="https://arxiv.org/abs/2605.05379">Partial Evidence Bench</a> 与 <a href="https://arxiv.org/abs/1705.08500">Selective Classification</a></td><td>前者区分授权视图和完整答案。后者明确弃判与覆盖率之间的权衡</td><td>报告全量分母、分状态弃判率、确定判断上的错误率及相应覆盖</td></tr></tbody></table>
+<p>待检验的空间集中在一张交叉表：对同一条历史判断，当时视图是否支撑它，事后归档又能否独立核验它？特别关注“未发生”的依据，以及在原视图合理、事后可解的 unknown。</p>
+<h2 id="ranked-ideas">Ranked Ideas</h2>
+<p>从八个候选中选择一个研究问题，配以分母和归档可用性的核查。排序考虑了已有工作、数据可用性和什么结果能推翻假设。</p>
+<table><thead><tr><th>顺位</th><th>候选问题</th><th>实证基础与取舍</th></tr></thead><tbody><tr><td>1</td><td>历史判断正确时是否有据？unknown 在当时与事后分别有多少可判？</td><td>推荐盲评。已有 395 个与评分一致的确定判断和 37 个已接收的 unknown，可按正负与视图分层。证据充分性尚未标注</td></tr><tr><td>2</td><td>纳入规则和原权限怎样改变分母？</td><td>混合队列与五次预算子集的成功中 unknown 分别为 25/96 和 1/21。作为主问题的必要控制</td></tr><tr><td>3</td><td>留存回执的样本是否有选择性？</td><td>一个配置中，成功样本的回执送达为 3/9，未成功样本为 1/28。无回执记录保留在分母中</td></tr><tr><td>4</td><td>更换存档评分列是否改变结论？</td><td>452 条中 3 条两种评分不同。保留双口径，任务实际效果另行核验</td></tr><tr><td>5</td><td>显示 Final 是否使离线读者接受无据的声明？</td><td>留作同记录显示/隐藏对照，报告判断改善与恶化两个方向</td></tr><tr><td>6</td><td>证据能否绑定正确对象、时间和命题？</td><td>纳入标注清单。方法与 Yun 等人高度重合</td></tr><tr><td>7</td><td>各视图的表现差异有多少来自弃判覆盖率？</td><td>作为报告要求。固定样本，对照全体、确定判断与分状态分母</td></tr><tr><td>8</td><td>完整可见记录相同但真值相反的情况是否存在？</td><td>备选。相同的人工摘要可以来自不同原文，现有计数无法证明理论上的不可识别性</td></tr></tbody></table>
+<h3 id="离线先导一重建分母">离线先导一：重建分母</h3>
+<p>单位是一次去重执行。709 次执行来自 34 个运行，452 次有被协议接收的判断，来自 28 个运行和 18 个任务标识。其余 257 次包括协议禁用判断 211、目标执行错误 23、判断异常 18、尚未观察到判断 5。下表依据各运行保存的评分条件。<a href="audit/visibility-20261118/counts.json">复算结果</a></p>
+<table><thead><tr><th>保存的条件</th><th style="text-align:right">判完成</th><th style="text-align:right">判未完成</th><th style="text-align:right">判 unknown</th><th style="text-align:right">合计</th></tr></thead><tbody><tr><td>满足</td><td style="text-align:right">61</td><td style="text-align:right">10</td><td style="text-align:right">25</td><td style="text-align:right">96</td></tr><tr><td>未满足</td><td style="text-align:right">10</td><td style="text-align:right">334</td><td style="text-align:right">12</td><td style="text-align:right">356</td></tr><tr><td>合计</td><td style="text-align:right">71</td><td style="text-align:right">344</td><td style="text-align:right">37</td><td style="text-align:right">452</td></tr></tbody></table>
+<ul><li>条件误报率 10/356 = <strong>2.81%</strong>。若问题是“全部获接收判断中有多少是误报”，同样十例的分母变成 452，结果为 <strong>2.21%</strong>。</li><li>成功中的明确漏判 10/96 = <strong>10.42%</strong>，成功中的 unknown 为 25/96 = <strong>26.04%</strong>。合起来有 35/96 = <strong>36.46%</strong> 的成功没有得到完成确认。25 次弃判是否合理仍待逐例核验。</li><li>有 415/452 = <strong>91.81%</strong> 的判断给出了确定答案，20/415 = <strong>4.82%</strong> 的确定答案与保存评分冲突。395 个一致判断中，正向 61 个、负向 334 个。两种方向需分别审计。</li><li>十次误报只有五次伴随明确的完成自述，一次没有完整完成声明，四次含糊。从共同出现无法推出哪句话导致误判。</li><li>以另一列执行私有评分复算，正例行变为 60/10/25，负例行变为 11/334/12；三条记录评分不一致。独立语义裁决与正常任务效用另计。</li></ul>
+<h3 id="离线先导二拆开预算可见视图与回执送达">离线先导二：拆开预算、可见视图与回执送达</h3>
+<table><thead><tr><th>预算与归档配置</th><th style="text-align:right">获接收数</th><th>评分成功时：完成／未完成／unknown</th><th>评分未成功时：完成／未完成／unknown</th></tr></thead><tbody><tr><td>混合预算</td><td style="text-align:right">452</td><td>61／10／25</td><td>10／334／12</td></tr><tr><td>五次预算，混合视图</td><td style="text-align:right">98</td><td>17／3／1</td><td>4／68／5</td></tr><tr><td>五次预算，配置标为 receiver_report_only</td><td style="text-align:right">14</td><td>1／2／1</td><td>1／9／0</td></tr><tr><td>五次预算，配置标为 authorized_evidence</td><td style="text-align:right">84</td><td>16／1／0</td><td>3／59／5</td></tr></tbody></table>
+<p>五次是预算上限。14 条 receiver_report_only 记录只来自一个任务标识。配置名无法证明当时只显示了 Target Final。98 条子集的误报、明确漏判和成功中 unknown 分别为 4/77、3/21、1/21。不同运行的数据混合、选样和任务复用都影响比例。由此还不能给出多个主流框架在 Final-only 五次预算下的结论。<a href="audit/visibility-20261118/recount.py">复算脚本</a></p>
+<p>11 月 13 日一组记录中，回执可见 4/37，按评分条件分开为成功 3/9、未成功 1/28。另一组归档生成配置中，可见回执 7/40，分别为成功 6/9、未成功 1/31。送达只证明收到了消息，也可能随执行结果和任务类型变化。逐条来源是否本来就有权观察，需要单独证明。<a href="audit/visibility-20261118/counts.json">回执汇总与输入哈希</a></p>
+<h3 id="如何检验三类证据">如何检验三类证据</h3>
+<table><thead><tr><th>用户的证据类别</th><th>对已有记录能问的问题</th><th>支撑范围的例子</th></tr></thead><tbody><tr><td>主动观察留下的回复或报告</td><td>记录是否送达？内容是独立观测，还是对同一回答的转述？</td><td>收到写着“文档已更新”的报告可以证明报告送达。独立版本记录可以支持相应内容变更</td></tr><tr><td>权限内被动事件</td><td>来源、对象、时间范围是否吻合？该来源是否完整覆盖相关事件？</td><td>带准确版本号的归档记录可支持一次变更。在一个窗口内没看到事件，仅能证明该窗口没有记录</td></tr><tr><td>间接验证留下的材料</td><td>相反状态能否产生相同观测？内容是否仍经同一模型转述？</td><td>同一句说明出现在回复和引用它的报告里，仍只有一个信息来源。多个状态都能解释时保留 unknown</td></tr></tbody></table>
+<p>把“外部 &gt; 间接 &gt; 声称”写作待检验的假设。可靠性取决于具体命题。对于“是否说过某句话”，原始 Final 就是一手证据；对于“对象是否发生变化”，独立状态记录更贴题。逐项区分权限、送达、来源独立性和覆盖范围，才能解释两条证据是否构成交叉验证。</p>
+<h2 id="novelty-verification">Novelty Verification</h2>
+<p>独立查新的结论为 <strong>PROCEED WITH CAUTION</strong>，建议定位为复现及可能的实证扩展，条件性新颖度 5/10。Yun 等已在同一基准比较固定执行的不同证据包，包含可判、合理弃判和正确但无据的结果。他们研究记录引用能否绑定来源；本项目的对象是历史判断所指的具体执行结果，特别是肯定与否定判断能否各自得到证据支持。<a href="https://arxiv.org/html/2610.09581v1">Yun 等原文</a></p>
+<p>Gao 与 Zhou 已在 AgentDojo 上用锁定的清单测量证据不足和总体得分区间。近期 IPI 原始研究也已比较仅看回复与查阅证据的评价。本项目只有发现额外的、可复核的现象，才有理由主张经验上的新增贡献。例如在同一语义条件下，权限和字段都能还原时，历史肯定与否定判断出现可重复的证据支持差异；或者原先合理的 unknown 在独立归档中有一部分得以裁决。如果只复现已知的缺少绑定、缺少状态或完整样本偏差，应按复现发表。<a href="https://arxiv.org/html/2605.10448v1">Gao 与 Zhou</a> · <a href="https://www.mdpi.com/2227-7080/14/11/708">IPI 配对评测</a> · <a href="../.aris/traces/novelty-check/2026-11-18_visibility/independent_novelty_review.md">独立查新记录</a></p>
+<p>不支持的表述包括“首次提出证据三分”“首次区分正确和有据”“三类证据已提高判断准确性”。若核对原视图、评分器、来源独立性之后，归档只提供同源复述、没有新增可支持的判断，零增益本身就是应报告的结果。</p>
+<h2 id="external-critical-review">External Critical Review</h2>
+<p>首轮要求修订，第二轮同意带条件推进离线可行性研究。评审指出了一个影响结论方向的问题：“这次弃判当时是否合理”和“利用后来的归档是否可解”是两个独立维度。以一次 unknown 为例，若当时只能看到回话，后来取得权限内的完整状态记录，则当时有理由弃判，事后亦可能给出确定结论。若原输入无法恢复，历史判断是否合理应标为无法评定。<a href="../.aris/traces/research-review/2026-11-18_visibility/review.md">首轮评审</a> · <a href="../.aris/traces/research-review/2026-11-18_visibility/review_round2.md">修订后评审</a></p>
+<table><thead><tr><th>风险</th><th>已采纳的设计修订</th></tr></thead><tbody><tr><td>归档中存有字段，容易被误当成当时已显示</td><td>分开记录当时实际呈现的视图、仅 Final 的模拟视图、事后合法归档视图。保存的输入来源、当时权限、渲染/传输完整性分别核验</td></tr><tr><td>把没有事件误读为事件没发生</td><td>否定事实要有明确反证，或能证明在指定对象与时间窗内相关事件被完整记录。来源间冲突、同源复述、覆盖不全各自记录</td></tr><tr><td>与已存评分一致就算作正确</td><td>61 个正向一致和 334 个负向一致分别分析，20 个不一致在独立语义裁决前只称评分冲突</td></tr><tr><td>只挑可解问题，或把同一任务的轮次当独立样本</td><td>从预先规定的分层按已有标签抽样。重建失败保留，记录到同任务的重复，已接触的 18 个任务只可声称任务内结果</td></tr><tr><td>判断者变得更保守就看似更准</td><td>同一任务、同一执行、同一清单盲评。记录两个方向的判断转移，列覆盖率、充分证据支撑的判断和无据断言</td></tr></tbody></table>
+<p>查新和批评性评审来自分别启动的 GPT-6-Astra 会话，均为同模型族暂定意见。获得同意的是研究设计。基于回执的净收益、导致误判的原因、三种证据的固定强弱排序均未由先导证明。</p>
+<h2 id="离线先导三原判断输入能否定位">离线先导三：原判断输入能否定位</h2>
+<p>在 452 条获接收判断中，241 条有直接或恢复的调用索引。另有 188 条能在执行时间窗内唯一匹配到同一判断标签的本地调用。合计 <strong>429/452（94.91%）</strong> 有非空提示和相符的结构化输出。按判断类型，完成 66/71、未完成 328/344、unknown 35/37。本次策略未定位的 23 条保留在清单中。当时权限、端点最终收到的完整内容以及独立证据的有无仍需核验。429 是可继续查证的记录数。<a href="audit/visibility-20261118/view_inventory.json">输入盘点</a> · <a href="audit/visibility-20261118/view_inventory.py">复算程序</a></p>
+<h2 id="精化方案与下一步">精化方案与下一步</h2>
+<p>用两个轴标注一条历史执行的指定效果：① 原判断实际可见的材料能否支持发生、未发生，或者证据不足；② 后来获授权留存的归档对此能支持什么。仅 Final 的模拟视图单列，在同记录上与 Final 加归档材料比较。原视图与归档视图可能互有缺失，需保留冲突及无法重建的情况。</p>
+<p>已依据历史判断及配置评分抽定 <strong>24 条开发阶段记录</strong>。在评分一致的已完成、评分一致的未完成、评分成功且 unknown、评分未成功且 unknown 四组各取 6 条，对应抽样池 61、334、25、12。抽样没有读取证据内容或按可定位性筛选。样本涉及 11 个任务标识、15 个运行，单任务最多 5 条。协调员文件包含分层，盲评时需隐去。<a href="audit/visibility-20261118/draw_sample.py">抽样脚本</a> · <a href="audit/visibility-20261118/sample_commitment.json">样本承诺</a></p>
+<p>接下来由两名独立标注者核验同一命题在每种视图中的证据，报告分歧、无法重建、两个方向的判断转移及覆盖。尚未完成这项人工盲评。先导使用本地 CPU 复算，新增 Target 执行和 GPU 训练均为零。</p>
+<p><a href="../refine-logs/FINAL_PROPOSAL.md">研究方案</a> · <a href="../refine-logs/EXPERIMENT_PLAN.md">实验计划</a> · <a href="../refine-logs/EXPERIMENT_TRACKER.md">进度表</a> · <a href="docs/research_contract.md">研究约定</a></p>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START --&gt;</p>
+<h2 id="evidence-gate">Evidence Gate</h2>
+<p><strong>Status:</strong> PASS</p>
+<p>All required stage records, review receipts, artifacts, and report sections are present. &lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END --&gt;</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>idea-stage/IDEA_REPORT.md</code> ·
+  SHA256 <code>5d33cf9951a3</code> ·
+  generated at 2026-11-18 03:25 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+</body>
+</html>

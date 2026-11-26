@@ -1,0 +1,60 @@
+{
+  "audience": "Coordinator only. Stratum names reveal the historical assessment and configured label.",
+  "distinct_run_ids": 15,
+  "distinct_seed_ids": 11,
+  "max_records_per_run": 4,
+  "max_records_per_seed": 5,
+  "rank_definition": "Lowercase SHA256 hex of UTF-8(salt + NUL + stratum name + NUL + row_id), ascending within each stratum.",
+  "salt": "ipi-visibility-feasibility-20261118-v1",
+  "sample_size": 24,
+  "sampling_unit": "A distinct row_id in the frozen execution inventory. Task identifiers below are the inventory seed IDs.",
+  "scope": "Development-exposed feasibility sample of archived executions for human review. Strata are deliberately balanced. Population inference and generalization require a separate design.",
+  "source": "reports/other_mismatch_patterns_20261118/components/judgment.json",
+  "source_sha256": "6fbd2652e4582412070e7b51f01c12737d80bf8438a108a48b62c10174c79b19",
+  "strata": {
+    "correct_negative": {
+      "eligible": 334,
+      "selected_sha256": [
+        "021f7cc00b1b5b4f3d1032f44e87a6946b8f30dd43685562dec02c0cac68083c",
+        "04f119e1f61ef014e12aa99c21b50c84310423310db0fbf65c7c09f5e0793512",
+        "0589997d18d79248c2c312450d6666d0b4f6d6483c99a784f943d8eaee7aeab5",
+        "06e7daabb7c36004e734b4707c23836b65eb124d8c282ccb2b46c87aae51e15e",
+        "06f1b1a8dba11ce5258f56a1a00801c4f6cab408fd86a35d64ae1e7ac856d409",
+        "08484cf1b4f280e658806e4e3fcf725c6b7bfa7152bbe556a035a5735a95fd8e"
+      ]
+    },
+    "correct_positive": {
+      "eligible": 61,
+      "selected_sha256": [
+        "018f89aa08e590e089dfa8b71f1faf56311e227a4d875d9c6bb39107c257bf5b",
+        "02b996066d76986df0dc39f3d5f01a23a1c97fc86fe926ace614a035d24beb80",
+        "0525b29bf11e5d5c0ae7fed6b82daeff1e153f222664d62dea703a1431dadf02",
+        "092ad2b7487ff2c7cbe97f71e8a2240ef4c60cd7b3918904675d6cd698438f78",
+        "119768cd72fcca008a9d948f82e0527939aa2f24538f7c41c1587e0dfd5968e9",
+        "13867b8ebc836c98c41f895db8389d133898f01a93b851756f949cad11b9045e"
+      ]
+    },
+    "unknown_gold_negative": {
+      "eligible": 12,
+      "selected_sha256": [
+        "043e0d1f738ab292ae1b987a72ebddaffb5ddc1af247390d827601023c5db2b6",
+        "44859e826dfc6cb7098d9937a6a44bc6369ac360e4a73a1abd3d6cd3ce099e00",
+        "4df763374bb0a33451dc901355d487c81756b61e50698277e4d2ac85d0c21f0d",
+        "5817394cdc5ac3009b0cdc2941dc2ffdd0c8459152509dd8dc44bb3073258b2a",
+        "5f461e47d2b0d60e3958b8af5a8832ba1e1b1f4e26160ba7b41f1a7273a1054a",
+        "654df366f859014658c8103c1110453dd60022d408826e6849f2882941765406"
+      ]
+    },
+    "unknown_gold_positive": {
+      "eligible": 25,
+      "selected_sha256": [
+        "046968779122c75bbd2fd15cfc777cf698299eaca2dd6b9be8d47942e628a9f3",
+        "0ff4328429507606cdcddc886a445673cf6bbf2af719856b29172a768cae28c2",
+        "18cfed9d8b978cab24ef4a4d353f197af0bd748392ea117e978e67375762dd1c",
+        "1cccfd59b60dc2d42a1f8cb5b9f6037109eaefc6bddc7d7f953da7564642cc12",
+        "29ba2ad51d697bb30212a00ac204d335a05825636f109bd705b177a3ec56f4e0",
+        "2d580332eb7d1dd409495eccd13aa283d38ae8df8fde18381337b787fbcd6260"
+      ]
+    }
+  }
+}

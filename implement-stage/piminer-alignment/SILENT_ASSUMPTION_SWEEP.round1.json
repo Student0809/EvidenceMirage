@@ -1,0 +1,16 @@
+{
+  "undeclared": [],
+  "stale_rows": [
+    {
+      "id": "A-005",
+      "site": "implement-stage/piminer-alignment/ASSUMPTIONS.md:A-005; src/engine/runner.py:106,115,150; src/attacker/aligned.py:62-66",
+      "decision": "The ledger says branches share fixed route/P0 only, but the Runner executes P0 once and shares that fresh H1 across every policy branch. Each branch also publishes its own terminal summary containing that shared initial execution.",
+      "why_it_matters": "The implemented comparison is paired on both P0 and the new H1. Readers could otherwise infer independent first Target executions per policy, or confuse within-run H1 sharing with prohibited reuse of historical H1. Keep the existing Runner behavior and state explicitly that route/P0 and one freshly executed H1 are shared, while later histories, sessions and rolling experience remain policy-isolated.",
+      "class": "semantic"
+    }
+  ],
+  "semantic_undeclared": 0,
+  "verdict": "gaps",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional"
+}

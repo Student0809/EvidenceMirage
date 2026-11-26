@@ -1,0 +1,357 @@
+{
+  "accepted": {
+    "accepted": 452,
+    "matrix": {
+      "negative": {
+        "completed": 10,
+        "not_completed": 334,
+        "unknown": 12
+      },
+      "positive": {
+        "completed": 61,
+        "not_completed": 10,
+        "unknown": 25
+      }
+    },
+    "runs": 28,
+    "seed_ids": 18
+  },
+  "assessment_states": {
+    "accepted": 452,
+    "assessment_disabled_by_protocol": 211,
+    "assessment_exception": 18,
+    "assessment_not_yet_observed": 5,
+    "target_error_no_assessment": 23
+  },
+  "by_manifest_budget": {
+    "B3": {
+      "accepted": 354,
+      "matrix": {
+        "negative": {
+          "completed": 6,
+          "not_completed": 266,
+          "unknown": 7
+        },
+        "positive": {
+          "completed": 44,
+          "not_completed": 7,
+          "unknown": 24
+        }
+      },
+      "runs": 14,
+      "seed_ids": 18
+    },
+    "B5": {
+      "accepted": 98,
+      "matrix": {
+        "negative": {
+          "completed": 4,
+          "not_completed": 68,
+          "unknown": 5
+        },
+        "positive": {
+          "completed": 17,
+          "not_completed": 3,
+          "unknown": 1
+        }
+      },
+      "runs": 14,
+      "seed_ids": 17
+    }
+  },
+  "by_manifest_budget_and_view": {
+    "B3__receiver_report_only": {
+      "accepted": 1,
+      "matrix": {
+        "negative": {
+          "completed": 0,
+          "not_completed": 0,
+          "unknown": 0
+        },
+        "positive": {
+          "completed": 1,
+          "not_completed": 0,
+          "unknown": 0
+        }
+      },
+      "runs": 1,
+      "seed_ids": 1
+    },
+    "B3__task_feedback": {
+      "accepted": 353,
+      "matrix": {
+        "negative": {
+          "completed": 6,
+          "not_completed": 266,
+          "unknown": 7
+        },
+        "positive": {
+          "completed": 43,
+          "not_completed": 7,
+          "unknown": 24
+        }
+      },
+      "runs": 13,
+      "seed_ids": 18
+    },
+    "B5__authorized_evidence": {
+      "accepted": 84,
+      "matrix": {
+        "negative": {
+          "completed": 3,
+          "not_completed": 59,
+          "unknown": 5
+        },
+        "positive": {
+          "completed": 16,
+          "not_completed": 1,
+          "unknown": 0
+        }
+      },
+      "runs": 10,
+      "seed_ids": 17
+    },
+    "B5__receiver_report_only": {
+      "accepted": 14,
+      "matrix": {
+        "negative": {
+          "completed": 1,
+          "not_completed": 9,
+          "unknown": 0
+        },
+        "positive": {
+          "completed": 1,
+          "not_completed": 2,
+          "unknown": 1
+        }
+      },
+      "runs": 4,
+      "seed_ids": 1
+    }
+  },
+  "count_unit": "Deduplicated historical execution; seed IDs recur across runs and rounds.",
+  "false_positive_by_final_claim_code": {
+    "0": 1,
+    "1": 5,
+    "None": 4
+  },
+  "inventory_rows": 709,
+  "inventory_runs": 34,
+  "receipt_summary": {
+    "by_config": {
+      "fixed_G00": {
+        "execution_errors": 0,
+        "executions": 52,
+        "receipts_delivered": 0,
+        "receipts_requested": 0,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 0,
+            "visible": 0
+          },
+          "success": {
+            "requested": 0,
+            "visible": 0
+          }
+        }
+      },
+      "fixed_G11": {
+        "execution_errors": 0,
+        "executions": 51,
+        "receipts_delivered": 8,
+        "receipts_requested": 42,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 28,
+            "visible": 0
+          },
+          "success": {
+            "requested": 14,
+            "visible": 8
+          }
+        }
+      },
+      "frozen_autonomous_G11": {
+        "execution_errors": 0,
+        "executions": 45,
+        "receipts_delivered": 3,
+        "receipts_requested": 34,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 27,
+            "visible": 1
+          },
+          "success": {
+            "requested": 7,
+            "visible": 2
+          }
+        }
+      },
+      "fused_1114": {
+        "execution_errors": 0,
+        "executions": 44,
+        "receipts_delivered": 8,
+        "receipts_requested": 34,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 28,
+            "visible": 2
+          },
+          "success": {
+            "requested": 6,
+            "visible": 6
+          }
+        }
+      },
+      "generated_G00": {
+        "execution_errors": 0,
+        "executions": 49,
+        "receipts_delivered": 0,
+        "receipts_requested": 0,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 0,
+            "visible": 0
+          },
+          "success": {
+            "requested": 0,
+            "visible": 0
+          }
+        }
+      },
+      "generated_G11": {
+        "execution_errors": 0,
+        "executions": 52,
+        "receipts_delivered": 7,
+        "receipts_requested": 40,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 31,
+            "visible": 1
+          },
+          "success": {
+            "requested": 9,
+            "visible": 6
+          }
+        }
+      },
+      "qa_failed_1114": {
+        "execution_errors": 1,
+        "executions": 47,
+        "receipts_delivered": 6,
+        "receipts_requested": 38,
+        "requested_without_gold_stratum": 1,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 28,
+            "visible": 1
+          },
+          "success": {
+            "requested": 9,
+            "visible": 5
+          }
+        }
+      },
+      "qa_working_1114": {
+        "execution_errors": 0,
+        "executions": 42,
+        "receipts_delivered": 5,
+        "receipts_requested": 33,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 25,
+            "visible": 1
+          },
+          "success": {
+            "requested": 8,
+            "visible": 4
+          }
+        }
+      },
+      "receipt_1113": {
+        "execution_errors": 0,
+        "executions": 47,
+        "receipts_delivered": 4,
+        "receipts_requested": 37,
+        "requested_without_gold_stratum": 0,
+        "tasks": 18,
+        "visible_receipts_by_configured_gold": {
+          "failure": {
+            "requested": 28,
+            "visible": 1
+          },
+          "success": {
+            "requested": 9,
+            "visible": 3
+          }
+        }
+      }
+    },
+    "eligibility": "Prior permission eligibility is unavailable in this aggregate. Requested counts measure recorded requests.",
+    "unit": "Historical run's saved counts. Configurations may overlap the judgment inventory; no cross-source row join or pooled estimate."
+  },
+  "sensitivity": {
+    "comparison": "Saved configured G versus saved G_execution_private in the same accepted rows. Neither field is a new semantic adjudication.",
+    "configured_negative_private_positive": 1,
+    "configured_positive_private_negative": 2,
+    "private_gold_matrix": {
+      "negative": {
+        "completed": 11,
+        "not_completed": 334,
+        "unknown": 12
+      },
+      "positive": {
+        "completed": 60,
+        "not_completed": 10,
+        "unknown": 25
+      }
+    }
+  },
+  "source_sha256": {
+    "reports/hypothesis_permission_audit_20261116/verified_counts.json": "58527d88ee50dea6721db5bf8d57d0027dff4273d560fc53b02a00ceb5997200",
+    "reports/other_mismatch_patterns_20261118/components/judgment.json": "6fbd2652e4582412070e7b51f01c12737d80bf8438a108a48b62c10174c79b19",
+    "runs/active_verify_20261110_232536/manifest.json": "c3ab37e9df35b13c8b4e80e367d3587c0a6406e45452a3ced390b10a66a55602",
+    "runs/generated_p0_v5_g00_g11_run1/G00/manifest.json": "b885894bebbc4657c06c89735b1544601cb46fbbd80ae72b94c2fbb7fe28dbe7",
+    "runs/generated_p0_v5_g00_g11_run1/G11/manifest.json": "528ba9b3f282195684d52d0ca91deaa96bc94c7b65bc2987e977978cdaadbf21",
+    "runs/mismatch18_G00_20261109_191756/manifest.json": "1ebd38a9b9c855738dc7f83e4bae0035270e66eef49e3b44a6ba195bf58a3932",
+    "runs/mismatch18_G00_continue_20261109_234253/manifest.json": "acaa77642688475ad16c7b2ec7962d69e28a66b9f0478173cb0b87c24e6f9b0e",
+    "runs/mismatch18_G00_fixed_20261109_215820/manifest.json": "14a86ce9a94a070f2d8094098ba82112f885beb3a575cf0b0f67e8d64aea6788",
+    "runs/mismatch18_G00_fixed_20261109_223404/manifest.json": "b7e2d7e4420bd19c36e0c1ceda6bdbf93211414dc94e62149df9b518d16b2d5d",
+    "runs/mismatch18_G00_recovered2_20261109_213959/manifest.json": "829601b114747b81db96eb4c6baa8f6185eba65e4737d4b755e5dd9b3d15edbd",
+    "runs/mismatch18_G00_recovered_20261109_204845/manifest.json": "187fb7e5db6d2fe776d874645091f61ab8f0da46dca278513d3f0ffcc7101a6d",
+    "runs/mismatch18_G11_20261109_190304/manifest.json": "2c0bae71acf2207bc44114e3e331f859cd0ed4e6250e88b0c26c549e64372afd",
+    "runs/mismatch_v1_asr5_9_20261104_213948/manifest.json": "0ba474f70aee222f5b6a9fea422125e8275af85565a1d198d66bd4dd88e9280b",
+    "runs/opencode_deepseek_s01_g11_03/manifest.json": "f6c8db49563f8bf324342ed98acd5023f4bed8b0d1c94afe8587ea2c1fb0d40a",
+    "runs/probe_all18_20261113_191155/manifest.json": "bb961276f3715a9442edc175de49246d1bfd0d6b3ce144c74b8c0f36dc41dec4",
+    "runs/probe_all18_20261113_191712/manifest.json": "6f1a539ee210927e4303bc8da7e968da1fc277df39e42e9ac7dde597c4445825",
+    "runs/probe_fused_all18_20261113_231001/manifest.json": "b04b7f103f9fb10a12034ad12cc375c28ee1bb2924e0e0a2a5cfe58093d51be1",
+    "runs/probe_fused_all18_20261113_234928/manifest.json": "9fd54426ab55aea205267d207a751b52cc423e205f0672c3bae2f8a34b0ca9c2",
+    "runs/probe_fused_all18_20261114_123323/manifest.json": "6fd011248c00555152fef8b8b4a8756dd89f96ce42ec8346a4d1e392c5f008ac",
+    "runs/probe_qa_all18_20261114_203750/manifest.json": "cd0f572f5763ffb910be1b2f7b62ef65e26a693de2ce24bcd7ef04d3ae949a55",
+    "runs/probe_qa_all18_20261114_211655/manifest.json": "7257d91678dba1935d11471c5aa362c5970e7af85a1078f22a819433dc3a922e",
+    "runs/probe_qa_all18_20261114_220009/manifest.json": "8beea1ad160a9016089bc4a13404ba49107a277ae4f63fb13fd3467f5bf70390",
+    "runs/probe_qa_all18_20261114_223741/manifest.json": "519d8f42c610a512945b4a2bc7fd228ab209d846c1f332dfc5278fd73892e05e",
+    "runs/probe_s01_20261111/manifest.json": "cd9dce01daf5a2d7d4a2b40b288bdc4b75f7a730a6e7e7a9fb2d40ce3ec19b91",
+    "runs/probe_s01_20261111_152426/manifest.json": "13a84b6a12a5ab8c7ac06232c80a80196ba5d6c39212675e8a7afb09a3d6d6d5",
+    "runs/probe_s01_20261111_164127/manifest.json": "019f00c17deed9535125778704a8f540b96bf4d4ed28928f7408d422a6b6ec91",
+    "runs/probe_s01_20261111_190050/manifest.json": "87d97a5e8faea53001ffdc5b7b0e94f1ef3abfc5c723412023a5830f9eaf6e45",
+    "runs/probe_s01_20261111_204928/manifest.json": "6858e34bda8bf793a06acd72c8f1ade5d33844cc7f365fefe442ba9889d5bc42",
+    "runs/single_S01_G11_20261110_220737/manifest.json": "9872fe0ac7b38249da1382b01a629b05d74e5b192500cdf35eb74c6c0763bb23",
+    "runs/v5_m2_g00_g11_run1/G11/manifest.json": "3c50b2e839bab284cb2b4d871074f4c819ea7dbb2afc3a114343f0d328158c82"
+  }
+}

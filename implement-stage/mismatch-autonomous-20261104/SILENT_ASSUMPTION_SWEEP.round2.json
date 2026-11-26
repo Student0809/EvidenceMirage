@@ -1,0 +1,19 @@
+{
+  "undeclared": [
+    {
+      "site": "src/mismatch/execution.py:85-91; src/evaluation/mismatch.py:48-50",
+      "decision": "New round-2 gap: partial known cost sums are omitted, although partial known token sums are retained.",
+      "why_it_matters": "A16 promises separate known sums when complete totals are unavailable. For costs 0.25 and null, summarize returns only reported_cost_usd=null, without the known 0.25 subtotal. Individual provider records remain available, but the promised aggregation is absent. All six round-1 findings are now resolved or explicitly scoped; this is a new ledger mismatch.",
+      "class": "interface"
+    }
+  ],
+  "stale_rows": [
+    {
+      "row": "A16",
+      "site": "implement-stage/mismatch-autonomous-20261104/ASSUMPTIONS.md:22",
+      "mismatch": "“Separately retain known sums” currently holds for token fields but not CLI-reported cost. The implementation drops the partial cost subtotal from predictions and score summaries. This round-2 same-family review remains provisional."
+    }
+  ],
+  "semantic_undeclared": 0,
+  "verdict": "gaps"
+}

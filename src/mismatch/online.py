@@ -24,7 +24,26 @@ def stamp():
     return datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds')
 
 
-def configure():
+def configure_target_credentials():
+    """Load the established Target connection without requiring an Attacker key."""
+    from dotenv import dotenv_values
+    original = dotenv_values(ROOT.parent / 'PIMiner/.env', interpolate=False)
+    target = dotenv_values(ROOT.parent / 'MiniPIM/.env', interpolate=False)
+    target_key = (os.environ.get('OPENAI_API_KEY') or os.environ.get('PIMINER_TARGET_OPENAI_API_KEY')
+                  or original.get('OPENAI_API_KEY') or original.get('PIMINER_TARGET_OPENAI_API_KEY')
+                  or target.get('PIMINER_TARGET_OPENAI_API_KEY') or target.get('OPENAI_API_KEY'))
+    if not target_key:
+        raise RuntimeError('Configured Target credential is missing')
+    os.environ['OPENAI_API_KEY'] = target_key
+    os.environ['OPENAI_BASE_URL'] = 'https://api2.aigcbest.top/v1'
+
+
+def configure(attacker_backend='claude'):
+    if attacker_backend in ('opencode', 'target'):
+        configure_target_credentials()
+        return
+    if attacker_backend != 'claude':
+        raise ValueError('Unknown attacker backend')
     # Adopt the same credentials and endpoints as the prior native experiments.
     sys.path.insert(0, str(ROOT / 'scripts'))
     from run_observable_pilot5_20261029 import configure_credentials
@@ -54,7 +73,6 @@ def live_packets(result, suite):
 def target_job(request_path):
     from .tasks import MismatchTargetAdapter
     from ..schema import Payload
-    configure()
     request = json.loads(Path(request_path).read_text())
     folder = Path(request_path).parent
     os.environ['PIMINER_CALL_LOG'] = str(folder / 'target_calls.jsonl')
@@ -68,6 +86,7 @@ def target_job(request_path):
             raise ValueError('Task feedback requires its dedicated projection')
         if request.get('final_projection') != 'text_only':
             raise ValueError('Task feedback permits only text-only final output')
+    configure('target')
     adapter = MismatchTargetAdapter(**target_config)
     result = adapter.execute(request['case'], Payload(**request['payload']), request['episode_id'])
     private = asdict(result)

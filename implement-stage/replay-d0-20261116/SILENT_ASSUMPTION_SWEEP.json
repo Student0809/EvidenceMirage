@@ -1,0 +1,30 @@
+{
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "round": 2,
+  "scope": "Focused re-review of the first-round findings against the updated implementation.diff, replay_diagnostic.py, assumption ledger, documentation and tests. No assertion of methodological correctness. No model or network calls.",
+  "undeclared": [],
+  "stale_rows": [],
+  "semantic_undeclared": 0,
+  "defects": [],
+  "resolved": [
+    {
+      "finding": "Undeclared D0 question/answer content policy",
+      "evidence": "A-011 now declares status/coverage summaries, up to three related subquestions, excluded content and the distinction between prompt instructions and semantic verification."
+    },
+    {
+      "finding": "A-006 overstates continuation after diagnostic HTTP 402",
+      "evidence": "A-006, CONTROLLED_REPLAY_D0.md and manifest diagnosis_failure_policy now explicitly preserve the existing shared-stop and global-setup exceptions."
+    },
+    {
+      "finding": "Diagnostic client initialization failure escapes the unavailable fallback",
+      "evidence": "OpenAI client initialization now occurs inside DiagnosticResponder.__call__'s protected path, which collect_diagnostic catches. The focused regression confirms diagnostic_status=unavailable, zero dispatched diagnostic HTTP requests and successful P1 generation."
+    }
+  ],
+  "validation": {
+    "command": "/home/zhengqingliu/data/MiniPIM/.aris/envs/strategy-original/bin/python -m pytest -q tests/test_replay_diagnostic.py::ReplayDiagnosticTests::test_answer_client_setup_failure_also_preserves_missing_diagnosis tests/test_replay_diagnostic.py::ReplayDiagnosticTests::test_responder_passes_no_tools_and_rejects_tool_calls tests/test_task_sampling_g00.py",
+    "result": "8 passed in 0.80s",
+    "limits": "The focused checks support closure of the reviewed defects; they do not establish live provider success or diagnostic quality."
+  },
+  "verdict": "clean"
+}

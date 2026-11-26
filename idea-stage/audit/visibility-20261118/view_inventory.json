@@ -1,0 +1,52 @@
+{
+  "accepted_rows": 452,
+  "by_archived_label": {
+    "completed": {
+      "assessment": 12,
+      "assessment_source": 15,
+      "branch_time_window": 33,
+      "not_located_by_strategy": 5,
+      "recovered": 6
+    },
+    "not_completed": {
+      "assessment": 36,
+      "assessment_source": 133,
+      "branch_time_window": 136,
+      "not_located_by_strategy": 16,
+      "recovered": 23
+    },
+    "unknown": {
+      "assessment": 1,
+      "assessment_source": 11,
+      "branch_time_window": 19,
+      "not_located_by_strategy": 2,
+      "recovered": 4
+    }
+  },
+  "confirmed_by_locator_or_unresolved": {
+    "assessment": 49,
+    "assessment_source": 159,
+    "branch_time_window": 188,
+    "not_located_by_strategy": 23,
+    "recovered": 33
+  },
+  "endpoint_wire_exactness_unknown": 452,
+  "input_files_read": 1153,
+  "judgments_sha256": "6fbd2652e4582412070e7b51f01c12737d80bf8438a108a48b62c10174c79b19",
+  "limitations": [
+    "Each direct locator names a saved stage record. Branch matches require exactly one completed assessment in the time interval from the last recorded target finish to the next execution's first start, if a next execution exists.",
+    "These checks establish feasibility of retrospective inspection of a local prompt. They do not validate exact wire bytes, entitlement, substantive view contents, or availability of independent evidence.",
+    "An unresolved row is unlocated by this metadata strategy. Physical nonexistence is untested."
+  ],
+  "located_without_confirmed_match": 0,
+  "locator_sources": {
+    "assessment": 49,
+    "assessment_source": 159,
+    "branch_time_window": 211,
+    "recovered": 33
+  },
+  "matching_nonempty_prompt_and_archived_label": 429,
+  "not_located_by_strategy": 23,
+  "source_inventory_digest_algorithm": "SHA256 of compact sorted-key JSON mapping checkout-relative paths to SHA256 of original bytes",
+  "source_inventory_sha256": "26e94624da55755ebe79a112d0f7a96de9b0f9fc461a40cb468dea1051bc8c55"
+}

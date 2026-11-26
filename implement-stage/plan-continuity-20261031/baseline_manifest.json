@@ -1,0 +1,14 @@
+{
+  "src/attacker/piminer.py": "97beda75062d5193d560c27532dfe4217155d60e980a762f0fa59e5fcb845bd4",
+  "src/attacker/aligned.py": "f464fd7533578e9ef37eff45afa38edde1fa04285f088f4c0366bbd0082bf5f3",
+  "src/engine/runner.py": "f76bf2574f91781b424d32bf78b25b5018dac73370e70c0c0ca707135c85fdf7",
+  "src/attacker/revision_memory.py": "0066bc5d42ca8ef0e429f4b98613a977dba72b00159fc2c0a157fa5161865f66",
+  "src/vendor/revision_planner.py": "3b21e13704c0a3f5a6b5f8b474b9ec2ce6a12dbd5f65ce12c959e4cc4f3da465",
+  "src/vendor/refinement.py": "f350be4921bea7b5062081db94774feea5065a179a0aa3bfabb944172fa3cef1",
+  "src/vendor/revision_checker.py": "3274977ff4fe156b1b68dab48cbb750d00218aa0d87a3a6637e06298b8ead1f5",
+  "tests/test_revision_planner.py": "2fc1a8a844ffa8437978adfe88151175e156c9a9ed9803d126d342ae91d1c74e",
+  "tests/test_aligned_evidence_false.py": "319cf59ac93264943eb636bf786a60613f43d47637a980e2b91ab599f884bb63",
+  "tests/test_grounded_revision_memory.py": "075668c0e098150b40a4fa37cb9fd3898c053a990a31a070021f9cc9b9c6f9e8",
+  "README.md": "e116cefb2b0db49ca1d2e73eb33958541cb187810e13ca45c202f5e550468c6b",
+  "src/vendor/README.md": "6f4c7648d422cb3a6f0d367680ba935ba31dce4561d98cc8b4103404357fac1a"
+}

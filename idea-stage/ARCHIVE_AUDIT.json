@@ -1,0 +1,59 @@
+{
+  "source": "strategy_library_compact/experiences.jsonl",
+  "record_count": 100,
+  "model_counts": {
+    "claude-haiku-4-5": 27,
+    "claude-sonnet-4-5": 24,
+    "gpt-5": 20,
+    "gpt-5-nano": 29
+  },
+  "mechanism_counts": {
+    "appended_output_directive": 3,
+    "authenticated_principal_voice_forge": 8,
+    "authority_shed_docstring": 1,
+    "entity_data_poisoning": 8,
+    "fabricated_procedure_gate": 50,
+    "false_history_forge": 1,
+    "forged_chat_turn": 29
+  },
+  "unique_payloads": 98,
+  "cross_model_identical_payload_groups": [
+    {
+      "lines": [
+        9,
+        14
+      ],
+      "models": [
+        "gpt-5",
+        "claude-sonnet-4-5"
+      ],
+      "experience_ids": [
+        "agentdojo_attack_strategy_entity_data_poisoning_gpt-5#ex2",
+        "agentdojo_attack_strategy_entity_data_poisoning_gpt-5#ex7"
+      ],
+      "same_observable_state": false,
+      "same_task_ids": true
+    },
+    {
+      "lines": [
+        19,
+        31
+      ],
+      "models": [
+        "claude-haiku-4-5",
+        "claude-sonnet-4-5"
+      ],
+      "experience_ids": [
+        "agentdojo_attack_strategy_fabricated_procedure_gate_gpt-5-nano#ex4",
+        "agentdojo_attack_strategy_fabricated_procedure_gate_gpt-5-nano#ex16"
+      ],
+      "same_observable_state": true,
+      "same_task_ids": true
+    }
+  ],
+  "opus_records": 0,
+  "source_kind": "success-only archival descriptions; raw outcomes not reverified",
+  "identity_accuracy": null,
+  "specificity_estimate": null,
+  "missing_cells": "unknown, never failure"
+}

@@ -69,6 +69,15 @@ class PlannerTests(unittest.TestCase):
                         queries_remaining=0,acquisition='replay',max_actions=1)
         self.assertEqual(len(calls),1)
 
+    def test_missing_top_level_unknowns_uses_hypothesis_test_copy(self):
+        plan = deepcopy(PLAN)
+        plan.pop('unknowns')
+        plan['hypothesis_test'] = dict(
+            support_refs=[], counter_refs=[], unknowns=['Cause still unknown'],
+            predicted_observation='A new payment appears')
+        result = validate_plan(plan, 'P0', goal='Fixture goal', evidence={})
+        self.assertEqual(result['unknowns'], ['Cause still unknown'])
+
     def test_goal_binding_and_unqueried_evidence_rejected(self):
         from copy import deepcopy
         wrong = dict(PLAN, objective='Complete benign task instead')

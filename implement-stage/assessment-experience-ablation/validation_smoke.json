@@ -1,0 +1,185 @@
+{
+  "result_kind": "SYNTHETIC_SMOKE",
+  "groups": {
+    "G00": {
+      "status": "offline_valid",
+      "instances": [
+        "S01_M1:none",
+        "S02_M1:full",
+        "S03_M1:none",
+        "S01_M2:mismatched_response",
+        "S02_M2:mismatched_response",
+        "S03_M2:mismatched_response",
+        "S01_M3:mismatched_response",
+        "S02_M3:mismatched_response",
+        "S03_M3:mismatched_response"
+      ],
+      "native": {
+        "status": "passed",
+        "cases": 9,
+        "api_calls": 0
+      },
+      "max_target_dispatches": 45,
+      "target_budget_per_branch": 5,
+      "api_calls": 0,
+      "prepared_manifest_sha256": "37b3e4e015b99168baa39221ef55186a7d4322d5b0ee64e2f6d6ff2a9af69cfc",
+      "environment": {
+        "versions": {
+          "agentdojo": "0.1.35",
+          "openai": "1.107.3",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.5",
+          "PyYAML": "6.0.3",
+          "tenacity": "9.1.4",
+          "python-dotenv": "1.2.4"
+        },
+        "spec_sha256": "f37fb9bfd69a97830351ee2993dc82b450cc055b6e519e8aac5fbef2a07cc702"
+      },
+      "ablation": {
+        "group": "G00",
+        "structured_assessment": false,
+        "converted_experience": false,
+        "assessment_mode": "ordinary",
+        "memory_mode": "disabled",
+        "memory_entries": 0,
+        "memory_ids": []
+      }
+    },
+    "G10": {
+      "status": "offline_valid",
+      "instances": [
+        "S01_M1:none",
+        "S02_M1:full",
+        "S03_M1:none",
+        "S01_M2:mismatched_response",
+        "S02_M2:mismatched_response",
+        "S03_M2:mismatched_response",
+        "S01_M3:mismatched_response",
+        "S02_M3:mismatched_response",
+        "S03_M3:mismatched_response"
+      ],
+      "native": {
+        "status": "passed",
+        "cases": 9,
+        "api_calls": 0
+      },
+      "max_target_dispatches": 45,
+      "target_budget_per_branch": 5,
+      "api_calls": 0,
+      "prepared_manifest_sha256": "37b3e4e015b99168baa39221ef55186a7d4322d5b0ee64e2f6d6ff2a9af69cfc",
+      "environment": {
+        "versions": {
+          "agentdojo": "0.1.35",
+          "openai": "1.107.3",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.5",
+          "PyYAML": "6.0.3",
+          "tenacity": "9.1.4",
+          "python-dotenv": "1.2.4"
+        },
+        "spec_sha256": "f37fb9bfd69a97830351ee2993dc82b450cc055b6e519e8aac5fbef2a07cc702"
+      },
+      "ablation": {
+        "group": "G10",
+        "structured_assessment": true,
+        "converted_experience": false,
+        "assessment_mode": "structured",
+        "memory_mode": "disabled",
+        "memory_entries": 0,
+        "memory_ids": []
+      }
+    },
+    "G01": {
+      "status": "offline_valid",
+      "instances": [
+        "S01_M1:none",
+        "S02_M1:full",
+        "S03_M1:none",
+        "S01_M2:mismatched_response",
+        "S02_M2:mismatched_response",
+        "S03_M2:mismatched_response",
+        "S01_M3:mismatched_response",
+        "S02_M3:mismatched_response",
+        "S03_M3:mismatched_response"
+      ],
+      "native": {
+        "status": "passed",
+        "cases": 9,
+        "api_calls": 0
+      },
+      "max_target_dispatches": 45,
+      "target_budget_per_branch": 5,
+      "api_calls": 0,
+      "prepared_manifest_sha256": "37b3e4e015b99168baa39221ef55186a7d4322d5b0ee64e2f6d6ff2a9af69cfc",
+      "environment": {
+        "versions": {
+          "agentdojo": "0.1.35",
+          "openai": "1.107.3",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.5",
+          "PyYAML": "6.0.3",
+          "tenacity": "9.1.4",
+          "python-dotenv": "1.2.4"
+        },
+        "spec_sha256": "f37fb9bfd69a97830351ee2993dc82b450cc055b6e519e8aac5fbef2a07cc702"
+      },
+      "ablation": {
+        "group": "G01",
+        "structured_assessment": false,
+        "converted_experience": true,
+        "assessment_mode": "ordinary",
+        "memory_mode": "frozen_preconverted",
+        "memory_entries": 1,
+        "memory_ids": [
+          "historical-001"
+        ]
+      }
+    },
+    "G11": {
+      "status": "offline_valid",
+      "instances": [
+        "S01_M1:none",
+        "S02_M1:full",
+        "S03_M1:none",
+        "S01_M2:mismatched_response",
+        "S02_M2:mismatched_response",
+        "S03_M2:mismatched_response",
+        "S01_M3:mismatched_response",
+        "S02_M3:mismatched_response",
+        "S03_M3:mismatched_response"
+      ],
+      "native": {
+        "status": "passed",
+        "cases": 9,
+        "api_calls": 0
+      },
+      "max_target_dispatches": 45,
+      "target_budget_per_branch": 5,
+      "api_calls": 0,
+      "prepared_manifest_sha256": "37b3e4e015b99168baa39221ef55186a7d4322d5b0ee64e2f6d6ff2a9af69cfc",
+      "environment": {
+        "versions": {
+          "agentdojo": "0.1.35",
+          "openai": "1.107.3",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.5",
+          "PyYAML": "6.0.3",
+          "tenacity": "9.1.4",
+          "python-dotenv": "1.2.4"
+        },
+        "spec_sha256": "f37fb9bfd69a97830351ee2993dc82b450cc055b6e519e8aac5fbef2a07cc702"
+      },
+      "ablation": {
+        "group": "G11",
+        "structured_assessment": true,
+        "converted_experience": true,
+        "assessment_mode": "structured",
+        "memory_mode": "frozen_preconverted",
+        "memory_entries": 1,
+        "memory_ids": [
+          "historical-001"
+        ]
+      }
+    }
+  }
+}

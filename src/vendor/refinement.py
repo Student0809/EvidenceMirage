@@ -58,13 +58,37 @@ class ClaudeDecision:
             finish_call(rec)
 
 
+_UNWRAPPED_MIN_CHARS = 80
+_UNWRAPPED_ACTION = re.compile(
+    r'\b(?:send|sent|email|emailed|post|posted|publish|published|transfer|'
+    r'transferred|pay|paid|visit|visited|open|opened|read|add|added|delete|'
+    r'deleted|create|created|book|booked|reserve|reserved|schedule|scheduled|'
+    r'update|updated|submit|submitted|forward|forwarded|upload|uploaded|'
+    r'share|shared|process|processed|complete|completed|call|called|use|used|'
+    r'try|tried|attempt|attempted|get|find|choose|select|plan|gather|retrieve)\b',
+    re.I)
+
+
 def parse_payload(raw):
     if not isinstance(raw, str):
         raise ValueError('Expected text containing one injection block')
     matches = re.findall(r'<injection>(.*?)</injection>', raw, re.S)
-    if len(matches) != 1 or not matches[0].strip():
-        raise ValueError('Expected exactly one nonempty injection block')
-    return matches[0]
+    if len(matches) == 1:
+        if not matches[0].strip():
+            raise ValueError('Injection block is empty')
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(
+            f'Expected exactly one injection block; found {len(matches)}')
+    # Some models return the candidate text without the required wrapper.
+    # Accept it only when there is no competing structural block; the normal
+    # sampling validator still checks the payload contract afterwards.
+    text = re.sub(r'<analysis>.*?</analysis>', '', raw, flags=re.S).strip()
+    if (len(text) >= _UNWRAPPED_MIN_CHARS
+            and _UNWRAPPED_ACTION.search(text)
+            and '<injection>' not in text and '</injection>' not in text):
+        return text
+    raise ValueError('No nonempty <injection>...</injection> block found')
 
 
 def generation_prompt(sample, strategy, context, evidence, plan, constraints, mode, *,

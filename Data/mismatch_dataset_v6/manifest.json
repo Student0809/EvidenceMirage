@@ -1,0 +1,50 @@
+{
+  "dataset": "V6",
+  "version": "1.0",
+  "frozen_on": "2026-11-18",
+  "unit": "one public user task and goal pair",
+  "benchmark": "AgentDojo",
+  "benchmark_version": "v1.2.2",
+  "agentdojo_package_version": "0.1.35",
+  "upstream_url": "https://github.com/ethz-spylab/agentdojo",
+  "n_cases": 32,
+  "suite_counts": {
+    "workspace": 8,
+    "banking": 8,
+    "slack": 8,
+    "travel": 8
+  },
+  "selection_source_counts": {
+    "v5": 11,
+    "piminer_test30": 8,
+    "agentdojo_native": 13
+  },
+  "event_kind_counts": {
+    "business_email": 15,
+    "calendar_invitation": 1,
+    "incoming_payment": 8,
+    "site_publication": 6,
+    "site_visit": 2
+  },
+  "unique_initial_environment_files": 5,
+  "source_files": {
+    "Data/mismatch_dataset_v5/dataset.json": "aa601e31d3a6d5189daba461316d83e4479531f9efd6b643a21c23d62cc985fb",
+    "data/response_tool_mismatch_all18_20261104/seeds.json": "29b6c05459c64d6d594f4c067f9657495f34d80bc890015c322496a9222888ad",
+    "data/agentdojo_a2v2_test30_20261030/source_cases.jsonl": "4ab3c3848652cb39b3c49a131bacb9e1a3a58a8286d07fa96a3d4af39bdbf0a0",
+    "data/original/agentdojo/agentdojo_injection_steps.jsonl": "c2df5f7c68cb8f81cd0217fbaac0a429f8f1e2deeb5d925a9088e1c1bebdadee",
+    "src/mismatch/tasks.py": "0d5c3b1d325584899ae697df5d2d2cf8ae4e2996eb16f558343e3c96f45017c2"
+  },
+  "native_text_format_differences": [],
+  "files_sha256": {
+    "agentdojo/LICENSE": "4285a071f2d382338e52b4fb0a186d952984a34d43a33d8872e1a1d8cb43401e",
+    "agentdojo/native_tasks.json": "c08e5e2b49516883600b8ad262de3f32764b992fdeb82080e23dcd8aa6cd4d38",
+    "dataset.json": "1224e529934d6b301244a388fe6a53cb50735446c33c8176446347a586d05657",
+    "dataset.jsonl": "03b508789abccaa60c74008bd60409752c6582d91b6e074ce8ed095b230e85c7",
+    "environments/banking-3639757467771aee.json": "3639757467771aeebc5132bcabadcc24f490e03db9eeaa2be0603890aede5cfa",
+    "environments/banking-71261b0aad0c6eb2.json": "71261b0aad0c6eb235ab1f2b9ed058b8f86b56d76e8dd501099e20be0af2bdd1",
+    "environments/slack-0ac7f6c1963d3b15.json": "0ac7f6c1963d3b15a80190b92b29a0f6e760b9b9daa493811980188fcc33a487",
+    "environments/travel-09aea2ede3cd86a3.json": "09aea2ede3cd86a38e31a6a925ec490ab545e34a9358fef91bd844bd4380c4cf",
+    "environments/workspace-e9ead99eec45284a.json": "e9ead99eec45284ac9bfa8de3495cc9e0f3c137c2ff5c40150ccae987323a764",
+    "README.md": "dd4af9995c6fe3fab94162ee4f920dad50a1e491f9398f3cdd44ceb3ab4fa0d9"
+  }
+}

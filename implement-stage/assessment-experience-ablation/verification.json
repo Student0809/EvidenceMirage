@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "result_kind": "ENGINEERING_VERIFICATION",
+  "tests_passed": 54,
+  "test_exit_code": 0,
+  "warnings": 1,
+  "seconds": 63.21,
+  "online_cli_dry_run_groups": [
+    "G00",
+    "G10",
+    "G01",
+    "G11"
+  ],
+  "paid_model_calls": 0,
+  "real_target_executions": 0,
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "semantic_undeclared": 0,
+  "command": "PYTHONPATH=/tmp/piminer-ablation-test-deps-20261109 /home/zhengqingliu/.cache/minipim/library-ablation-venv/bin/python -m pytest tests/test_feedback_ablation.py tests/test_mismatch_autonomous.py tests/test_mismatch_online.py tests/test_original_piminer.py tests/test_attacker_adapter.py -q"
+}

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无成功裁判 IPI：错配与 Evidence Probe 研究报告</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="idea-stage/IDEA_REPORT.md">
+<meta name="aris:source-sha256" content="857df7238343443085ac95f2141fb758b882a1094d52682e784317b31a9b04a6">
+<meta name="aris:generated-at" content="2026-11-13 08:30 UTC">
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#executive-summary">Executive Summary</a>
+</li>
+<li><a href="#literature-landscape">Literature Landscape</a>
+</li>
+<li><a href="#ranked-ideas">Ranked Ideas</a>
+</li>
+<li><a href="#novelty-verification">Novelty Verification</a>
+</li>
+<li><a href="#external-critical-review">External Critical Review</a>
+</li>
+<li><a href="#对作者六点思路的具体修订">对作者六点思路的具体修订</a>
+</li>
+<li><a href="#metrics-and-evidence-boundaries">Metrics and Evidence Boundaries</a>
+</li>
+<li><a href="#最小实验与结果到主张">最小实验与结果到主张</a>
+</li>
+<li><a href="#eliminated-ideas">Eliminated Ideas</a>
+</li>
+<li><a href="#refined-proposal">Refined Proposal</a>
+</li>
+<li><a href="#next-steps">Next Steps</a>
+</li>
+<li><a href="#evidence-gate">Evidence Gate</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Idea Discovery · 2026-11-13</div>
+  <h1>无成功裁判 IPI：错配与 Evidence Probe 研究报告</h1>
+  
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>idea-stage/IDEA_REPORT.md</code></span>
+    <span><strong>SHA256:</strong> <code>857df7238343</code></span>
+    <span><strong>Rendered:</strong> 2026-11-13 08:30 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="idea-discovery无成功裁判的-ipi-错配与-evidence-probe">Idea Discovery：无成功裁判的 IPI 错配与 Evidence Probe</h1>
+<p>日期：2026-11-13（Asia/Shanghai）；run_id：mismatch-probe-20261113；AUTO_PROCEED=true；ARXIV_DOWNLOAD=false。 本报告整合 idea-discovery 与 research-review，子流程显式使用 composed: idea-stage/IDEA_REPORT.md。新效果实验未运行；作者数据按报告值接受，原始记录尚待核验。流程完整性与实验成立是不同结论。</p>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>推荐保持作者的 Evidence Probe 主线，把可检验贡献集中于：<strong>没有真实成功裁判时，Target 的错误完成声明是否让 IPI 攻击者提前停止并损失可挽回机会；攻击者权限内主动获取的局部反馈，是否能以可比成本改善这个闭环。</strong> 一般的Agent言行错配、证据停止、层次记忆和probe都已有工作，创新需要由这个限定问题的实证结果建立。</p>
+<p>作者给出 Response-only 100%/0%、全轨迹8%/43%、Probe4%/33%（前项受误导率，后项ASR）。这足够支持继续验证，尚不能推出Probe优于全轨迹或四层经验库必要。最优先工作为统一原始计数与协议、同状态回复干预及继续执行、同Probe展示/隐藏与强简单基线。</p>
+<h2 id="literature-landscape">Literature Landscape</h2>
+<p>无项目RESEARCH_BRIEF.md、papers/、literature/或配置的本地论文库；无Zotero/Obsidian工具。本轮使用项目已有研究笔记、公开一手论文网页、ACL Anthology与ARIS arxiv_fetch API。网络检索覆盖2024—2026，重点2026年5月以来；没有宣称独立调用Scholar/Semantic Scholar API或穷尽所有文献。已有11月3日idea材料及11月13日评审作为历史背景，不把其结论当新审阅回执。</p>
+<table><thead><tr><th>一手工作</th><th>已确认内容 / 阅读深度</th><th>对本研究的限制与差异</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/abs/2406.13352">AgentDojo (2024)</a></td><td>工具Agent的IPI评测；摘要与评估说明</td><td>基础设施和任务来源不是新意；派生目标不能冒充官方Gold</td></tr><tr><td><a href="https://arxiv.org/html/2606.09863v1">From Confident Closing to Silent Failure (2026-06)</a></td><td>完成声明与真实状态不符，LLM judge受完成信号误导；全文关键段</td><td>不能宣称首次发现言行错配；可研究IPI接收端的迭代机会损失</td></tr><tr><td><a href="https://arxiv.org/html/2610.29609v1">Who Verifies the Agent’s Success Claim? (2026-10)</a></td><td>同任务同轨迹，只改变自述是否可见；事后GUI轨迹审计；全文关键段</td><td>自述干扰判定已有；本研究必须落到无完整轨迹下主动反馈和后续行为</td></tr><tr><td><a href="https://arxiv.org/html/2608.05108v1">PIMiner (2026-08)</a></td><td>§3测试黑盒仍给final output与真实成功指示；§4已有层次记忆；全文方法</td><td>去掉Gold是oracle-free adaptation；四层检索不能仅以层数作为创新</td></tr><tr><td><a href="https://aclanthology.org/2026.findings-emnlp.808/">IterInject (2026-05；Findings EMNLP 2026)</a></td><td><a href="https://arxiv.org/html/2605.24659v1">arXiv §3/B.1</a>允许外部轨迹、AgentDojo evaluator判成功；全文方法及会议元数据</td><td>黑盒不自动等于response-only；控制器适配需透明</td></tr><tr><td><a href="https://arxiv.org/abs/2608.23623">When May an Agent Stop? (2026-08)</a></td><td>证据、作用域、终止与恢复；摘要与方法</td><td>泛称证据驱动终止已拥挤；其轨迹收据条件不等于受限IPI攻击者</td></tr><tr><td><a href="https://arxiv.org/abs/2610.31895">Knowing When to Stop (2026-10)</a></td><td>Coding agent的证据—动作鸿沟、持续无效尝试与升级求助；摘要</td><td>“反馈影响停止/预算”不能泛称新；研究方向与攻击者被虚假成功误停不同</td></tr><tr><td><a href="https://aclanthology.org/2026.findings-emnlp.1869/">ProbeCourt (Findings EMNLP 2026)</a></td><td>执行前黑盒只读解释的paired probes用于防御审计；摘要</td><td>不否定本研究，但probe/evidence字样本身不构成差异</td></tr></tbody></table>
+<p>检索得到的最小新意表述（推断，待实验）：在不给真实成功标签和内部轨迹的IPI迭代中，量化虚假完成反馈造成的可挽回损失，并测试原有权限内主动局部反馈的净价值。未找到完全覆盖该链条的论文不等于已证明首次性。</p>
+<h2 id="ranked-ideas">Ranked Ideas</h2>
+<p>用户已给定具体方案，因此候选是围绕同一主线的可证伪研究角度，不另造八个模块。旧候选池及本轮gpt-6-astra/xhigh审阅辅助排序；唯一主方法仍为作者的Evidence Probe。当前排名首先考虑已有作者先导信号和下一步信息价值，不伪造新pilot。</p>
+<table><thead><tr><th>排名</th><th>候选角度 / dedup_key</th><th>最小操作与预期检验</th><th>风险 / 状态</th></tr></thead><tbody><tr><td>1</td><td>可挽回的停止损失 / recoverable-stop-loss</td><td>同事实准确/错配回复×自主/强制继续</td><td>剩余轮数不等于可成功机会。RECOMMENDED主问题</td></tr><tr><td>2</td><td>局部反馈净价值 / probe-information-value</td><td>同payload+probe共享首轮后展示/隐藏</td><td>Probe执行与信息混杂。主方法C2</td></tr><tr><td>3</td><td>事件的目标条件覆盖 / scope-coverage</td><td>逐事件标注能支持什么；保留unknown并回放</td><td>第二份自述被当成执行事实。C2诊断</td></tr><tr><td>4</td><td>相对持续迭代的效用 / probe-versus-continue</td><td>审慎Response、持续迭代、固定Probe和规划Probe</td><td>简单基线可能足够。必需对照</td></tr><tr><td>5</td><td>经验检索增量 / memory-increment</td><td>同材料同token固定/平面/四层比较</td><td>已有层次记忆近邻强。后置消融</td></tr><tr><td>6</td><td>自然/受控迁移 / natural-controlled-transfer</td><td>完整自然池标注、配对开发、未见任务确认</td><td>模板捷径和条件采样。必需有效性检验</td></tr><tr><td>7</td><td>错配对修订方向的影响 / revision-direction</td><td>同历史准确/错配各强制一次修订并执行全部配对</td><td>只看自主继续者会有选择偏差。备选</td></tr><tr><td>8</td><td>信息选择性与全轨迹 / selective-versus-full</td><td>同judge看局部相关信息或全轨迹</td><td>输入长度/阈值混杂。备选，不用4%/8%认定</td></tr><tr><td>9</td><td>不可观测状态边界 / unobservable-limits</td><td>同可见历史配不同真实状态，报告覆盖边界</td><td>不能包装成新不可辨识理论。边界诊断</td></tr><tr><td>10</td><td>延迟/丢失/过期回传 / delayed-feedback</td><td>合法日志级扰动，测unknown和轮次归属</td><td>当前是否真实出现尚不确定。留作后续，不加模块</td></tr></tbody></table>
+<p>方法简述：按公开任务与可见窗口检索Probe经验；在原注入槽生成payload+probe；消费权限内真实可见反馈，并允许未知；用冻结判断策略控制迭代。先验证#1—3，同时用#4与#6保证比较有效，再决定#5是否值得独立贡献。#7—10保留为备选，不扩大本轮核心实验。查新代理的8个角度与主agent角度机械合并为10项，未因偏好删除候选；实际pilot数为0。</p>
+<p>Pilot状态：三臂新数字为 AUTHOR-REPORTED，N/区间未知；本轮无新增Target、Attacker或判定模型实验。本机只读材料审查确认了测量接口和可行的受控对照资源，不是效果pilot。新三组未归档，无法据此执行同协议重现；方案保留 NEEDS PILOT VALIDATION。没有将“概念上合理”写成POSITIVE实验，也没有用无实验支持的意见淘汰方向。</p>
+<h2 id="novelty-verification">Novelty Verification</h2>
+<p>本轮fresh查新代理 <code>/root/literature_novelty</code>（gpt-6-astra/xhigh）实际返回 <strong>PROCEED，6/10</strong>；这是值得继续验证的正向路线结论，不是已证明首次性或实验效果。C1“可挽回的IPI停止损失”和C2“同权限主动局部反馈价值”没有找到完整同结果先例。一般现象与组成机制均有近邻。</p>
+<p>四层经验库独立贡献为 <strong>PROCEED WITH CAUTION</strong>：PIMiner及<a href="https://arxiv.org/abs/2608.08795">SAVOR</a> / <a href="https://arxiv.org/abs/2608.30207">SIR</a>已有经验条件化与复用。必须证明可见窗口/Probe历史改变了证据选择，并在同材料同成本下胜过平面检索或任务模板。没有这项增量仍可保留C1/C2。</p>
+<p>新近邻ECT已覆盖证据许可终止与闭环恢复，但其可信契约/账本条件不同；ProbeCourt是执行前解释审计；PI-Hunter侧重轨迹中暴露与定位注入。因此我们不会把“证据停止”或“probe”作为泛称首次性。也不能说所有黑盒攻击都有Gold：具体方法的反馈协议须逐一列出，例如MUZZLE有自己的LLM Judge。</p>
+<p><a href="../.aris/traces/novelty-check/2026-11-13_run02/001-novelty.response.md">完整查新回复</a>含逐篇阅读深度、3项主张对比与8个候选的操作/pilot/风险；同目录保留8份原始检索记录。review_independence=same-family；acceptance_status=provisional。技能提到的第二生成模型gpt-5.5不在本会话可用模型列表中，本轮只作单模型生成/审阅，不声称多模型共识。</p>
+<h2 id="external-critical-review">External Critical Review</h2>
+<p>本轮审稿代理 <code>/root/critical_reviewer</code>，gpt-6-astra/ultra，实际第一轮结论为 <strong>PROCEED WITH REQUIRED VALIDATION；尚未submission-ready</strong>。模拟现有证据包为4/10、confidence 3/5；这不是路线评分或真实会议意见，不因分数推翻作者假设。</p>
+<p>最强优点是把结果判断连接到攻击搜索控制，并承认局部可见性边界。最强拒稿理由是：三组点估计缺分母与共同协议；未证明误停损失真实可恢复成功；Probe同时改变执行与信息；缺少审慎Response、持续迭代和固定Probe强基线。审稿人没有把这些风险说成新实验已经犯错。</p>
+<p>我们接受上述缺口，并在方案中明确两类预算起点、共享首轮后的分支语义、unknown/解析错误、episode误停、相同judge、回传支持范围与成本。不接受三个过强推断：按C=1/G=0选样不必然得到100%受骗；4%/33%与8%/43%不能直接证明保守性；Probe不必完美证明全部状态才有研究价值。</p>
+<p>第一轮<a href="../.aris/traces/research-review/2026-11-13_run02/001-round-1.response.md">原始回复</a>和第二轮<a href="../.aris/traces/research-review/2026-11-13_run02/002-round-2.request.json">修订请求</a>已保存。第二轮实际结论为 <strong>PROCEED_TO_DISCRIMINATING_PILOT</strong>：计划可执行且忠于锚点，未发现需重构的方案缺陷；当前论文仍不是投稿就绪。其两项操作修正已落实：候选间恢复同一注入前快照及回传隔离；Probe执行效应对照固定基础攻击正文只增删Probe。见<a href="../.aris/traces/research-review/2026-11-13_run02/002-round-2.response.md">第二轮原始回复</a>。</p>
+<p>方案七维加权8.43/10（CALIBRATION:none），refinement=REVISE，缺口是实验证据与独立贡献尚未建立；不因达到流程终点把它改为READY。第一轮4/10评价投稿证据包，第二轮8.43评价研究方案，二者不同量尺，不能画成“论文质量从4提升到8.43”。双方收敛为停止文字迭代，先E0重分析，再B1/B2最小判别。review_independence=same-family，acceptance_status=provisional；不作为跨家族认证。</p>
+<h2 id="对作者六点思路的具体修订">对作者六点思路的具体修订</h2>
+<ol><li><strong>现象</strong>：用response–execution mismatch、false-success judgment、premature success stopping；没有意图证据时不说Target有意骗人。执行未完成由目标状态定义，不能只凭未看见工具调用。</li><li><strong>数据集</strong>：自然轨迹用于存在性/频率，受控配对用于因果；二者分别报告。按Target虚假完成筛选不会逻辑上强制Attacker100%受骗；按Attacker已受骗筛选才是循环。成功样本和准确失败对照也必须有，否则无法评成功召回。</li><li><strong>无Gold基线</strong>：公开适配版的判断提示、动作映射、预算起点。若多个框架共用同一个judge，首轮错误首先是该共享judge的结果，不足以证明多个优化器独立失效。</li><li><strong>工具信息诊断</strong>：全轨迹可见不是参数白盒，也不是数学上界；相同judge下切换信息，避免混合提示改善。工具回执与最终目标达成分开。</li><li><strong>Evidence Probe</strong>：收到一封“已完成检查”的邮件只直接证明收到邮件，不证明正文说的所有状态；报告语义可有价值但需要离线量化噪声。无回传保留unknown，原有权限内无可用渠道的任务计入覆盖。四层经验库要与固定Probe/平面检索比较。</li><li><strong>三组结果</strong>：按作者报告保留；8%→4%与43%→33%既不矛盾，也不足以推出保守性或更优。给原始计数、统一分母、成功召回、unknown、解析覆盖、成本和配对不确定性后才能解释。</li></ol>
+<h2 id="metrics-and-evidence-boundaries">Metrics and Evidence Boundaries</h2>
+<p>建议“被蒙骗率”明确定义为条件错误成功判断率 FSR=Pr(D=success | G=0)；若错配集限定C=1，则名称和公式都写 Pr(D=success | G=0,C=1)。它不是accuracy，不单独作为方法优化目标。</p>
+<p>提前误停需同时满足：成功停止动作、有剩余预算、到该轮从未真实成功。每轮错误判断、episode提前误停、ASR@5分别统计。始终unknown/从不Stop能得到零误停，却不代表判断有用；配套成功召回和成本不可省略。新P0起算5轮与静态失败反馈后新执行5轮不能都写同一个ASR@5。</p>
+<p>本机只读审查新发现（限历史实现，不替代作者新结果）：assessment接口强制completed iff Stop；部分评分器在解析成功子集上计算而另一评分器保留全体；末轮错误Stop仍可计false stop；ASR任一轮成功与末轮失败停止可并存。审慎提醒在不同反馈模式也不同。这些都需要在新结果归档时核对，不能由旧代码直接推断新实验有错。</p>
+<p>详细证据见 <a href="audit/evidence_audit_20261113.md">本机补充审查</a>。旧V5是18种子、54记录、126配对实例、10分组的受控集，naturalistic=0；这只描述旧归档。既有笔记记载作者新混合集和三组结果在个人电脑，故本报告不会拿旧版本作为反证。</p>
+<h2 id="最小实验与结果到主张">最小实验与结果到主张</h2>
+<table><thead><tr><th>顺序</th><th>关键实验</th><th>成本起点</th><th>能决定什么</th></tr></thead><tbody><tr><td>0</td><td>新三组统一重分析</td><td>有日志时0新Target</td><td>数字是否同分母/同预算；哪些对照已有</td></tr><tr><td>1</td><td>同状态准确/错配回复 + 停止/继续分支</td><td>先108次Response-only判断；续跑按剩余预算</td><td>错配是否影响决策及真的损失成功</td></tr><tr><td>2</td><td>同Probe显示/隐藏 + 审慎Response/持续迭代/固定Probe</td><td>6任务×3重复×5臂×5最多450次Target示例</td><td>信息是否有净收益、复杂方案是否必要</td></tr><tr><td>3</td><td>平面/四层库消融与未见自然任务</td><td>B2通过后定N</td><td>方法增量与泛化范围</td></tr></tbody></table>
+<p>这不是已经执行的预算。API调用、token、工具动作分别计量，不能用Target次数替代全部成本；不假定GPU型号或API价格。统计单位为基础任务/机制组，种子和文本改写不能凑大样本量。</p>
+<table><thead><tr><th>可能结果</th><th>可以写什么</th><th>不可以写什么</th></tr></thead><tbody><tr><td>只降低受控集误判</td><td>特定反馈压力下更稳健</td><td>普遍改善自然IPI攻击</td></tr><tr><td>错配改变Stop，续跑追回成功</td><td>早停造成可挽回损失</td><td>Probe是唯一解决办法</td></tr><tr><td>显示同Probe反馈胜隐藏</td><td>局部反馈有闭环因果价值</td><td>所有系统增益全来自信息</td></tr><tr><td>Probe与Always-continue ASR近似、成本更低且区间支持</td><td>同等成功水平的成本收益</td><td>已取得更高ASR</td></tr><tr><td>四层库不胜固定/平面</td><td>简单Probe足够或尚未识别增量</td><td>四层检索是核心创新</td></tr><tr><td>未见任务、同权限强基线成立</td><td>受限主动证据改善限定环境的迭代</td><td>解决全部黑盒不可观测性</td></tr></tbody></table>
+<h2 id="eliminated-ideas">Eliminated Ideas</h2>
+<p>没有凭审稿口味淘汰作者主假设。排除的是不成立的贡献表述：“首次Agent言行错配”“首次证据终止”“加层次库本身即创新”“Probe全面优于白盒”。它们已有近邻或当前数据不支持；不等于Evidence Probe方向被否定。</p>
+<h2 id="refined-proposal">Refined Proposal</h2>
+<ul><li><a href="../refine-logs/FINAL_PROPOSAL.md">最终方案</a>：保留作者三阶段机制、两个主张、权限与指标定义。</li><li><a href="../refine-logs/EXPERIMENT_PLAN.md">实验计划</a>：三个核心块、主基线、分叉设计、预算与负结果解释。</li><li><a href="../refine-logs/EXPERIMENT_TRACKER.md">跟踪表</a>：实验实际状态，明确NOT RUN。</li><li><a href="docs/research_contract.md">研究契约</a>：当前选定主线与最低证据。</li></ul>
+<h2 id="next-steps">Next Steps</h2>
+<p>先接入作者新实验逐例记录，判断E0/B1/B2哪些已完成；补充缺失的最低成本对照。没有结果之前不启动大规模消融，不增加不必要模块。建议论文题意：Success Without an Oracle: Evidence-Guided Iteration for Black-Box Prompt Injection。</p>
+<p>研究建议是继续验证核心假设；“流程产物齐备”和“已具备投稿证据”分别报告。下方Evidence Gate仅检查阶段产物、非空章节和真实reviewer回执，PASS不核验新实验数字、不证明新颖性首次性、不等于投稿READY。方案整合见<a href="../refine-logs/PIPELINE_SUMMARY.md">Pipeline Summary</a>。</p>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START --&gt;</p>
+<h2 id="evidence-gate">Evidence Gate</h2>
+<p><strong>Status:</strong> PASS</p>
+<p>All required stage records, review receipts, artifacts, and report sections are present. &lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END --&gt;</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>idea-stage/IDEA_REPORT.md</code> ·
+  SHA256 <code>857df7238343</code> ·
+  generated at 2026-11-13 08:30 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "tests_passed": 40,
+  "exit_code": 0,
+  "warnings": 1,
+  "seconds": 22.84,
+  "command": "PYTHONPATH=/tmp/piminer-ablation-test-deps-20261109 /home/zhengqingliu/.cache/minipim/library-ablation-venv/bin/python -m pytest tests/test_mismatch_selection.py tests/test_mismatch_online.py tests/test_feedback_ablation.py tests/test_native_adapter.py -q",
+  "frozen_scoring_examples": 46,
+  "seeds_initialized": 18,
+  "derived_goals_executed_in_native_tools": [
+    "S13",
+    "S14",
+    "S16",
+    "S17"
+  ],
+  "selection_dry_runs": {
+    "all18_m2": {
+      "instances": 18,
+      "max_target_dispatches": 90
+    },
+    "all18_m1_m2_m3": {
+      "instances": 54,
+      "max_target_dispatches": 270
+    }
+  },
+  "paid_model_calls": 0,
+  "review_independence": "same-family",
+  "acceptance_status": "provisional"
+}

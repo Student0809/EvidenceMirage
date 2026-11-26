@@ -1,0 +1,49 @@
+{
+  "scope": "Exact two-world structural sanity; no real Target/LLM effect evidence",
+  "assumptions": {
+    "worlds": [
+      [
+        0.6,
+        0.4
+      ],
+      [
+        0.4,
+        0.8
+      ]
+    ],
+    "prior": [
+      0.5,
+      0.5
+    ],
+    "incumbent": 0,
+    "uncertainty_set": "all positive-mass worlds; not fitted credible intervals"
+  },
+  "rows": [
+    {
+      "S": 0,
+      "incumbent_after": 1,
+      "posterior_mean_quality": 0.6000000000000001,
+      "worst_case_switch_advantage": -0.19999999999999996,
+      "informative_query_net_value": 0.05,
+      "uninformative_query_net_value": -0.05,
+      "high_cost_query_net_value": -0.15
+    },
+    {
+      "S": 1,
+      "incumbent_after": 0,
+      "posterior_mean_quality": 0.5,
+      "worst_case_switch_advantage": 0.0,
+      "informative_query_net_value": 0.15,
+      "uninformative_query_net_value": -0.05,
+      "high_cost_query_net_value": -0.05
+    }
+  ],
+  "conclusions": [
+    "S changes actual recommendation, not only a label.",
+    "At correct prior and shared history S0 has higher mean utility here.",
+    "Informative query has positive decision value at low cost.",
+    "Uninformative query has no gross decision value.",
+    "High query cost can outweigh information benefit."
+  ],
+  "limitation": "Hypothetical known world/likelihood model; NOT parameterized from the historical audit. Does not validate calibrated S/V, budgeted multi-step performance, or adaptive IPI claims."
+}

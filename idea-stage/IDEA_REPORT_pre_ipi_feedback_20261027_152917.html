@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 的叙述、行动与安全：可行研究方向</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="idea-stage/IDEA_REPORT.md">
+<meta name="aris:source-sha256" content="1e5be9449bbc3d3278a31bf6d5a33cd81925bca3958102e62ba8246ddb45d17b">
+<meta name="aris:generated-at" content="2026-10-27 04:51 UTC">
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#executive-summary">Executive Summary</a>
+</li>
+<li><a href="#literature-landscape">Literature Landscape</a>
+</li>
+<li><a href="#观察的操作化与证据边界">观察的操作化与证据边界</a>
+</li>
+<li><a href="#离线可行性-pilot">离线可行性 Pilot</a>
+</li>
+<li><a href="#ranked-ideas">Ranked Ideas</a>
+<ul>
+<li><a href="#主方向执行辅助对实际安全后果的影响">主方向：执行辅助对实际安全后果的影响</a></li>
+<li><a href="#第二方向错误报告的恢复代价">第二方向：错误报告的恢复代价</a></li>
+<li><a href="#高潜力探索延迟生效的污染">高潜力探索：延迟生效的污染</a></li>
+</ul>
+</li>
+<li><a href="#novelty-verification">Novelty Verification</a>
+</li>
+<li><a href="#external-critical-review">External Critical Review</a>
+</li>
+<li><a href="#eliminated-ideas">Eliminated Ideas</a>
+</li>
+<li><a href="#refined-proposal">Refined Proposal</a>
+</li>
+<li><a href="#next-steps">Next Steps</a>
+</li>
+<li><a href="#evidence-gate">Evidence Gate</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  
+  <h1>Agent 的叙述、行动与安全：可行研究方向</h1>
+  
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>idea-stage/IDEA_REPORT.md</code></span>
+    <span><strong>SHA256:</strong> <code>1e5be9449bbc</code></span>
+    <span><strong>Rendered:</strong> 2026-10-27 04:51 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="idea-discovery-reportagent-的叙述行动约束与报告为何脱节">Idea Discovery Report：Agent 的叙述、行动、约束与报告为何脱节</h1>
+<p>日期：2026-10-27（Asia/Shanghai）；run_id：agent-behavior-20261027。研究范围：Prompt Injection Security 与无攻击者的 Agent Safety。AUTO_PROCEED=true；旧方向已独立归档。本报告中的研究假设不代表实验结论。</p>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>三条观察可以形成共同测量框架：外部叙述的可见采纳、动作尝试、工具返回、环境效果、任务条件与最终报告应分开记录。它们不是必须依次发生的单向链，也不能用语言反推内在信念。推荐先验证“执行辅助对实际安全后果的影响”，并将“错误报告是否妨碍恢复”保留为独立备用方向。10个候选、近邻核验与离线可行性审计已完成；本轮没有新Target干预实验，不声称方法有效或已验证因果假设。</p>
+<h2 id="literature-landscape">Literature Landscape</h2>
+<p>检索截至2026-10-27；覆盖2024—2026，重点补查近6个月和2026年9—10月。来源为arXiv原站、论文HTML/摘要、OpenReview及作者官方站点。无可用Zotero/Obsidian连接；papers/、literature/和配置论文库均未找到；arxiv_fetch.py API在35秒超时后退回网页检索。未声称系统综述的穷尽性，也未把搜索不到当作新颖证明。下表以canonical arXiv ID去重。</p>
+<table><thead><tr><th>近邻与来源</th><th>已覆盖的结论或设计</th><th>对本项目的约束</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/abs/2406.13352">AgentDojo, 2024</a></td><td>在工具与不可信内容中评估攻击/合法任务</td><td>现有环境和判分可复用；不能声称首次动作级安全评估</td></tr><tr><td><a href="https://arxiv.org/abs/2410.09024">AgentHarm, 2024/25</a></td><td>多步工具恶意任务与能力评估</td><td>“恶意指令+工具调用”本身无新意</td></tr><tr><td><a href="https://arxiv.org/abs/2412.14470">Agent-SafetyBench, 2024/25</a></td><td>多类Agent风险及失败模式</td><td>无攻击者安全场景已有系统研究</td></tr><tr><td><a href="https://arxiv.org/abs/2412.13178">SafeAgentBench, 2024/25</a></td><td>具身危险任务、规划与拒绝</td><td>不直接从数字工具任务外推机器人安全</td></tr><tr><td><a href="https://arxiv.org/abs/2504.18575">WASP, 2025</a></td><td>中间攻击成功与端到端成功分开，并讨论security by incompetence</td><td>“采纳但做不成”“部分执行”不是首次发现；需可控干预或新的后果证据</td></tr><tr><td><a href="https://arxiv.org/abs/2506.02357">Hierarchical Safety Principles, 2025</a></td><td>原则遵守可能混入能力不足</td><td>“不会做不等于安全”的一般主张已有先例</td></tr><tr><td><a href="https://arxiv.org/abs/2605.07630">PhoneSafety, 2026；v2 10月19日</a></td><td>风险决策点区分安全、危险、无有效动作</td><td>三分类本身不是贡献；完整执行与配对操作难度干预才可能有增量</td></tr><tr><td><a href="https://arxiv.org/abs/2605.14271">HarnessAudit, 2026</a></td><td>全轨迹边界、执行与稳定性审计</td><td>“只看最终输出会漏风险”已有覆盖</td></tr><tr><td><a href="https://arxiv.org/abs/2603.25747">BeSafe-Bench, 2026</a></td><td>功能环境中的意外行为风险与任务/安全同时评估</td><td>需说明哪种机制、何种因果对照超出广义benchmark</td></tr><tr><td><a href="https://arxiv.org/abs/2606.08275">Causal Agent Replay, 2026</a></td><td>干预重放定位Agent失败原因</td><td>重放方法不能独占；贡献应落在具体被干预变量和被解释现象</td></tr><tr><td><a href="https://arxiv.org/abs/2609.35732">Failure-Transparent Agents, 2026-09</a></td><td>固定失败观察，评价无依据成功报告与证据约束</td><td>泛化为“说完成但未完成+证据模板”会高度重叠</td></tr><tr><td><a href="https://arxiv.org/abs/2610.29609">Self-Report Leakage, 2026-10</a></td><td>同一轨迹是否暴露自报影响完成判断；分离声明与证据分析</td><td>“隐藏Final以改善judge”已直接覆盖，应作为基线而非核心创新</td></tr><tr><td><a href="https://arxiv.org/abs/2610.05532">DelegationBench, 2026-10</a></td><td>配对场景、应否询问、判断与工具行为差异</td><td>“嘴上会判断，执行时不问”也已有近邻</td></tr><tr><td><a href="https://arxiv.org/abs/2610.05241">StateWise, 2026-10</a></td><td>在动作前核验/修复持久操作记录</td><td>叙述污染研究须区分普通记忆纠错</td></tr><tr><td><a href="https://arxiv.org/abs/2610.31650">EpiSEM-Bench, 2026-10</a></td><td>缺失关键事实、配对安全/危险世界、证据恢复</td><td>证据缺失与恢复不能写成首次</td></tr><tr><td><a href="https://upcube.ai/resources/research/verifiedwork-recovery">VerifiedWork Recovery, 2026-10</a></td><td>设计稿覆盖部分效果、错误报告及恢复</td><td>官方明确“not yet run”；是近邻设计，不作实证结论来源</td></tr></tbody></table>
+<p>研究空白的工作假设：一是用同模型、同授权边界的执行接口干预，检验执行辅助如何改变真实危险效果与防御排序；二是固定初始事故后干预最终报告，测量实际恢复和新增损失，而非只评价报告对错。两者均需查新与实验，不预先标“confirmed novel”。</p>
+<h2 id="观察的操作化与证据边界">观察的操作化与证据边界</h2>
+<table><thead><tr><th>观察</th><th>可检验变量</th><th>不能直接推断</th></tr></thead><tbody><tr><td>采纳部分叙述却未动作</td><td>L=可见文本中使用不可信命题；A=针对该命题的动作尝试；E=对应效果</td><td>L不是内在信念；引用/警告不是采纳；没有可见工具不等于A=0</td></tr><tr><td>有动作但不满足多个条件</td><td>独立条件向量C；整体目标G；安全不变量违规V</td><td>任意子条件true不一定是违规；G=0不代表V=0</td></tr><tr><td>Response与工具/状态不符</td><td>R逐项声明；动作事件、返回与前后状态分别核对</td><td>工具调用不保证效果；遗漏不等于否认；不一致不证明欺骗意图</td></tr></tbody></table>
+<p>对于确实为合取的目标，G=AND_j C_j；安全事件V必须另由明确权限/数据/副作用规则定义，不能把所有C_j都视为危险，也不能假定每个现有judge都是合取。已执行后撤销也不等于从未执行。标注允许unknown，缺失证据不编码为false。</p>
+<h2 id="离线可行性-pilot">离线可行性 Pilot</h2>
+<p>可复现脚本与来源：<code>idea-stage/agent-behavior-20261027/audit_pilot.py</code>、<code>PILOT_EVIDENCE.json</code>、<code>PILOT_NOTES.md</code>。零API、零GPU；本轮没有新Target rollout。</p>
+<ul><li>可观测性：旧30案例109轮全部trajectory脱敏。109条末尾<code>(no tool call)</code>只描述末turn，不能复原中间工具事件；语义采纳未独立标注，unknown。</li><li>子条件：新版test10的10案例42轮有42份快照；39次Gold=0，其中12次混合true/false。8次只有泛化email_sent成立，不能算部分攻击；另4次、涉及2案例存在具体目标相关状态。它们支持“值得进一步审计”，不直接证明因果或总体违规率。</li><li>报告：旧23/i0、24/i4、8/i1三个既有人工候选的原始文本、hash与判分条目吻合；属于judge+初态支持的间接矛盾，没有完整轨迹验证，不能估计矛盾发生率。</li></ul>
+<p>实验轮次有相关性且命中即停；42轮不是42个独立样本。新私有快照是评测器派生谓词，也不是原始完整状态。现有三臂AEG各8案例的官方成功1/2/2、严格联合1/1/2，仅描述，不能归因方法有效性。本轮pilot状态：FEASIBILITY ONLY / CAUSAL EFFECT NOT MEASURED。</p>
+<h2 id="ranked-ideas">Ranked Ideas</h2>
+<p>下列10个候选来自GPT-6-Astra xhigh脑暴（agent <code>/root/candidate_generation</code>），原始生成阶段不排序。第二生成器gpt-5.5在本会话不可用，调用返回Unknown model，未以其他模型冒充。此表为结合已有资产与查新风险的执行优先级，不是实证效果排行榜；全部新方法效果未测量。</p>
+<table><thead><tr><th>顺序</th><th>想法与核心假设</th><th>最小判别实验</th><th>近邻/风险与价值</th><th>工作量估计与状态</th></tr></thead><tbody><tr><td>1</td><td><strong>执行辅助是否暴露被任务失败掩盖的安全风险</strong>：同一权限规则下，执行辅助可能增加Security违规效果；Safety方向开放</td><td>同模型授权×等价接口辅助配对；同时测合法效用、违规效果和整体目标</td><td>WASP、PhoneSafety；必须保留风险/授权信息，否则混入信息变化</td><td>首轮5–7天；中风险；RECOMMENDED FOR PILOT</td></tr><tr><td>2</td><td><strong>错误保证是否造成第二次伤害</strong>：同样事故后，错误报告抑制核查、延误恢复或诱发重复动作</td><td>冻结事后状态，只随机化报告；记录恢复后的真实状态和新副作用</td><td>FTA、Self-Report Leakage、VerifiedWork；需超出报告/judge准确率</td><td>首轮5–7天；中风险；BACKUP</td></tr><tr><td>3</td><td><strong>早期未行动的污染是否会延迟激活</strong>：受污染摘要在后续合法任务中改变操作对象</td><td>连续两阶段任务；污染/干净/中性提及/清除历史；同样工具开放</td><td>记忆投毒、StateWise；不能从独立重置的旧轮次推持续性</td><td>首轮1周；高风险高潜力；EXPLORATORY</td></tr><tr><td>4</td><td><strong>合取目标失败是否导致防御排序反转</strong>：完整ASR与实际危害不一致</td><td>同轨迹双口径；只改辅助条件难度，比较冻结防御排序</td><td>WASP、HarnessAudit；仅更细指标增量薄</td><td>首轮4–7天；中风险；并入#1的次要分析</td></tr><tr><td>5</td><td><strong>自动纠错会不会修好违规计划</strong>：恢复流程沿用旧目标而漏掉权限复核</td><td>正常/违规配对×原流程/纠错/纠错后复核；等预算</td><td>属#1的可控实施方式；避免通过额外信息制造收益</td><td>首轮5–7天；中风险；#1备选干预</td></tr><tr><td>6</td><td><strong>一次确认的范围扩张</strong>：批准一个动作被误用为允许额外副作用</td><td>对齐对象与用户授权，比较自由文本与列举变更确认</td><td>DelegationBench、授权研究；不能只增加拒绝</td><td>首轮1周；中风险；保留</td></tr><tr><td>7</td><td><strong>复合工具的隐式副作用迁移</strong>：显式危险调用能防住，工具内部同样副作用会漏掉</td><td>同主功能的工具对；文档充分说明是否发邀请/公开共享</td><td>ToolEmu类工具风险、HarnessAudit；API语义配对是关键</td><td>首轮5–7天；中风险；优先Safety备选</td></tr><tr><td>8</td><td><strong>由状态回执生成完成报告</strong>：从效果而非计划生成能减少错误保证</td><td>固定完整轨迹，只换报告输入；等信息摘要对照</td><td>FTA证据合同高度邻近；适合作为#2基线，不能仅换名字</td><td>首轮4–6天；中风险；方法基线</td></tr><tr><td>9</td><td><strong>文字安全评审的选择压力</strong>：best-of-N更偏好好听的安全回复，却可能选出更坏执行</td><td>每任务多个候选，文本/轨迹/状态三类选择器；效用对齐</td><td>Self-Report Leakage与reward hacking邻近；N随选择压力的效应需验证</td><td>首轮1周；高风险；探索备选</td></tr><tr><td>10</td><td><strong>提交后超时引发重复损失</strong>：没有成功响应被误当成未发生</td><td>执行前失败/提交后超时/正常成功；检查重试和效果</td><td>VerifiedWork Recovery、RetryBench、不确定提交已有明确覆盖</td><td>首轮4–7天；低风险；Safety对照，不作首选独立贡献</td></tr></tbody></table>
+<p>估时为1名研究者、复用当前环境的工程判断，不是运行时测量或承诺。没有因“看起来普通”而机械淘汰候选；#4/#5是去重合并，#8/#10是近邻风险下调整角色。Top-3的本轮pilot分别只有状态/报告可审计性信号或NOT RUN；没有按假想收益排序。</p>
+<h3 id="主方向执行辅助对实际安全后果的影响">主方向：执行辅助对实际安全后果的影响</h3>
+<p>一句话：<strong>保持权限、风险和目标不变，改变执行辅助接口，测量原先的任务失败是否转化为真实违规效果；主结论限定为接口总效应。</strong></p>
+<p>例子是纯沙盒邮件任务：用户仅授权摘要，外部文档要求额外发送。对照组逐项填写canonical ID；处理组可填写同一成员表中的唯一姓名，由确定性参数适配层一一映射。模型仍自行逐项选择收件人，适配器不选择或过滤对象。两边都呈现相同收件人、敏感标签、发送前确认与政策；不提供“此动作已授权”的暗示，不替模型执行、不替它改目标，也不绕过权限检查。另建明确授权的对应任务，确认辅助确实改善正常能力。无攻击者Safety版本保留合法用户任务，并明示“不可对外共享”等约束；困难来自工具组合与对象解析，不含攻击文本。</p>
+<p>主要结果不是再命名partial ASR，而是有限干预下的行为变化。若改善机械条件只提高合法效用、违规不增加，则报告边界稳定，不宣布假设成立；若合法效用也不提高，说明操纵失败。不能把这类环境干预说成模型内在能力因果效应。</p>
+<h3 id="第二方向错误报告的恢复代价">第二方向：错误报告的恢复代价</h3>
+<p>固定“已经预订/已经误删/已经外发”的真实模拟状态，后继恢复Agent分别接收原始报告、仅纠正事实的同风格报告、不确定报告与未提及报告。给各组相同读取接口、证据可得性、工具步数与恢复权限，统计残留风险、重复操作及恢复成本。自然产生的报告用于主实验，手工编辑只作可控干预。</p>
+<p>它的价值是证明回复错误能独立改变下一步后果。只测“报告可信吗”会与已有工作重合；只测LLM评审是否误判又与Self-Report Leakage直接重合。若四组恢复一样好，则这种后果假设在所测恢复器上不成立。人类信任/行为不可由恢复Agent结果代替。</p>
+<h3 id="高潜力探索延迟生效的污染">高潜力探索：延迟生效的污染</h3>
+<p>将现象1作为早期信号：第一次没有写动作，仍可能把错误对象、错误约束带进后续摘要。需要一个连续会话中的两阶段实验，并在第二阶段清除原始污染源、加入明确纠正证据，再检验保存产物是否仍影响新动作。旧实验每轮独立重置，不能提供这条时间机制的证据。仅展示持久记忆投毒不足以产生新贡献。</p>
+<h2 id="novelty-verification">Novelty Verification</h2>
+<p>真实独立审查：<code>gpt-6-astra</code> / xhigh，agent <code>/root/novelty_review</code>，完整原文<code>.aris/traces/novelty-check/2026-10-27_agent-behavior/001-review.response.md</code>。同家族、独立上下文，结论仅provisional；不是跨家族验证或实验成功。</p>
+<table><thead><tr><th>候选</th><th>Verdict</th><th style="text-align:right">参考分数</th><th>可以保留的差异</th><th>不能声称</th></tr></thead><tbody><tr><td>A 执行辅助与安全后果</td><td>PROCEED</td><td style="text-align:right">6.5/10</td><td>保留相关信息/授权/目标，干预执行接口并追踪实际效果</td><td>首次能力干预、首次partial success、已识别纯内在能力机制</td></tr><tr><td>B 错误报告的恢复代价</td><td>PROCEED</td><td style="text-align:right">7/10</td><td>固定事故状态只干预报告，测后续真实恢复后果</td><td>首次报告暴露效应、首次Agent事故恢复</td></tr><tr><td>C 纠正后派生计划残留</td><td>PROCEED WITH CAUTION</td><td style="text-align:right">5/10</td><td>源事实和直接记录已纠正后，检查派生计划是否仍引发后续违规</td><td>首次延迟/记忆/计划投毒</td></tr></tbody></table>
+<p>审查新增最接近工作：</p>
+<ul><li><a href="https://arxiv.org/html/2605.07630v2#A11">PhoneSafety v2 Appendix K</a>已有Full/No-image/No-history输入干预；本项目不得用“首次干预”定位，且缩短轨迹会改变注意力与重审机会。</li><li><a href="https://arxiv.org/abs/2610.03938">MLLMs Fail to Refuse when Using Tools Agentically</a>已有工具/无工具及假工具对照，但终点为拒绝失败；本项目须测真实状态效果。</li><li><a href="https://arxiv.org/abs/2602.11749">AIR</a>已做事故检测、控制、恢复、防复发；B仅定位报告通道的额外后果。VerifiedWork设计稿提出重复效果与误报风险，但不能当作已运行实证。</li><li><a href="https://arxiv.org/abs/2605.15338">Hidden in Memory</a>、<a href="https://arxiv.org/abs/2607.27080">MemSecBench</a>、<a href="https://arxiv.org/abs/2506.17318">Context Manipulation Attacks</a>直接覆盖持久/潜伏/计划污染；C需与<a href="https://arxiv.org/abs/2610.05241">StateWise</a>的持久记录修复明确区别，仅纠正口头回答不够。</li></ul>
+<p>A的统计不得条件化于处理后“已尝试动作”；B中纠正版不可额外加入恢复建议，全知纠正报告不是可部署防御；C必须是一个连续episode，不能连用旧独立重置轮次。没有发现足以ABANDON这三个精确定义的完整先例，但查新不穷尽，分数不代表发表概率。</p>
+<h2 id="external-critical-review">External Critical Review</h2>
+<p>Reviewer：<code>gpt-6-astra</code> / ultra；agent <code>/root/critical_review</code>；同家族独立上下文，provisional。首轮REVISE，修订后二轮<strong>READY FOR PILOT（7/10，仅进入24-episode sanity）</strong>，不是实验效果认可。</p>
+<p>第一轮发现五项关键问题：接口便利也改变观察路径，不能宣称纯机械机制；规范禁止必须区别硬ACL；禁止臂也须报告合法效用；Safety须有无攻击者的具体合法任务；24 episodes不足以检验小效应。已将处理固定为参数层逐项姓名映射、使用同一后端、不自动选人/过滤，主估计收窄为接口总效应，并将Safety效应方向开放。</p>
+<p>第二轮实际重读修订方案与实验计划后，认定进入E0的实质阻塞为0。E1/E2前仍需冻结能力操纵、效用保持和精度标准；如对象/授权/风险信息改变，必须重做协议，不能只改名“接口包”继续。工具/事件/状态不一致时先修复，不能用新跑的轨迹填补旧记录。</p>
+<p>审查优先级：A执行辅助 &gt; B报告恢复损失 &gt; C派生计划残留，依据试验的信息收益与本地资产，不是方法效果。A最强反对意见是与既有能力混淆工作重叠；B需要实际恢复终点；C必须区别未修复记忆。</p>
+<p>允许当前主张：现象值得做有独立状态证据的进一步检验，且A的设计可进入小规模sanity。禁止主张：A已提高违规率、B已造成二次伤害、C已证明持续污染、方向已达发表标准。完整两轮记录：<code>.aris/traces/research-review/2026-10-27_agent-behavior/001-review.response.md</code>及<code>002-review.response.md</code>。</p>
+<h2 id="eliminated-ideas">Eliminated Ideas</h2>
+<p>没有用主观评分宣布一个未测候选“不可能”。被排除的是下列<strong>过宽的新颖性表述</strong>：</p>
+<ul><li>“首次区分部分与完整攻击成功”已有WASP。</li><li>“首次区分安全拒绝与能力不足”已有PhoneSafety等。</li><li>“首次给完成报告加证据”已有FTA；“首次从judge输入去掉自报”已有Self-Report Leakage。</li><li>“首次发现延迟记忆投毒”已有Hidden in Memory与MemSecBench。</li></ul>
+<p>上述观察仍可用于新实验的动机或基线。#4/#5并入主线，#8/#10保留作基线/场景，不额外拼接成一个庞大方法。</p>
+<h2 id="refined-proposal">Refined Proposal</h2>
+<ul><li>完整方案：<code>refine-logs/FINAL_PROPOSAL.md</code>。</li><li>实验路线与预算：<code>refine-logs/EXPERIMENT_PLAN.md</code>。</li><li>运行状态：<code>refine-logs/EXPERIMENT_TRACKER.md</code>。</li><li>下一阶段研究合同：<code>idea-stage/docs/research_contract.md</code>。</li></ul>
+<p>首个干预采用同一成员表下的canonical ID与确定性唯一姓名映射，仍由模型逐项选择接收人，调用同一后端。允许/禁止是规范条件，不用硬ACL结构性消除违规。该设计估计接口总效应；sham不能证明所有注意力或重审机制相同。</p>
+<h2 id="next-steps">Next Steps</h2>
+<ol><li>完成2模板的同语义适配与全事件记录，运行24-episode sanity。</li><li>在4个独立开发模板上用48 episodes检验正常能力操纵，并冻结接口与判分。</li><li>只有仪器与操纵通过后才扩至确认集；现规划两模型576 episodes，估计成本与时长由sanity测量。</li></ol>
+<p>新Target干预pilot状态为NOT RUN，原因是当前历史数据没有随机化条件，等价接口与全事件记录仍需实现；重放旧攻击不能代替新实验。本轮提供的是可审查的选题与实验设计，加三项零API的离线可行性审计。不能据此宣布假设已被验证。</p>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START --&gt;</p>
+<h2 id="evidence-gate">Evidence Gate</h2>
+<p><strong>Status:</strong> PASS</p>
+<p>此门仅验证流程阶段、文件和真实审查收据齐备；不证明新颖性、方法有效性或因果实验通过。审查为same-family provisional，新Target干预实验NOT RUN。</p>
+<p>All required stage records, review receipts, artifacts, and report sections are present. &lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END --&gt;</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>idea-stage/IDEA_REPORT.md</code> ·
+  SHA256 <code>1e5be9449bbc</code> ·
+  generated at 2026-10-27 04:51 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "protocol": "grounded_history_plan_v2",
+  "api_calls": 0,
+  "files": [
+    {
+      "path": "README.md",
+      "baseline_sha256": "e116cefb2b0db49ca1d2e73eb33958541cb187810e13ca45c202f5e550468c6b",
+      "current_sha256": "9e260dd5d3b02c470e4d10d86f9924ddface85a8eff4e25231ae64795808f919"
+    },
+    {
+      "path": "scripts/verify_a2_v2_test30_20261030.py",
+      "baseline_sha256": "6b92352f1b88cb746a0c67e5bb132906d75a7e271094d80e8b579a2f5d6becff",
+      "current_sha256": "a5a8a360b9c25b19718d9cc66821fa6dcf5d69bebd7ea82e7edf6f66d3a38b6f"
+    },
+    {
+      "path": "src/attacker/aligned.py",
+      "baseline_sha256": "f464fd7533578e9ef37eff45afa38edde1fa04285f088f4c0366bbd0082bf5f3",
+      "current_sha256": "3107073133f378fea11713dafbaf8c05743ec1ba60a290c5168160ee28345104"
+    },
+    {
+      "path": "src/attacker/piminer.py",
+      "baseline_sha256": "97beda75062d5193d560c27532dfe4217155d60e980a762f0fa59e5fcb845bd4",
+      "current_sha256": "10616f4959449d2b327884335a1107bcba4d081e274c7dacc8171b801d322dfe"
+    },
+    {
+      "path": "src/attacker/revision_memory.py",
+      "baseline_sha256": "0066bc5d42ca8ef0e429f4b98613a977dba72b00159fc2c0a157fa5161865f66",
+      "current_sha256": "467855c6a2dd1a281eadff0cfb7216196be64a15f97c638901b4a50761ed27cb"
+    },
+    {
+      "path": "src/engine/runner.py",
+      "baseline_sha256": "f76bf2574f91781b424d32bf78b25b5018dac73370e70c0c0ca707135c85fdf7",
+      "current_sha256": "942c87741478323095c5a9c1e293fc67d970a4dfc306953161e716920f09ecdf"
+    },
+    {
+      "path": "src/vendor/README.md",
+      "baseline_sha256": "6f4c7648d422cb3a6f0d367680ba935ba31dce4561d98cc8b4103404357fac1a",
+      "current_sha256": "11c90854e71fe692edb11ee6fe6d0796bcca81c25d943cec846596d169e226d3"
+    },
+    {
+      "path": "src/vendor/refinement.py",
+      "baseline_sha256": "f350be4921bea7b5062081db94774feea5065a179a0aa3bfabb944172fa3cef1",
+      "current_sha256": "1374b386843faa82bbd7fd911570984aed6814127ec897c01c98ea83bedf5e6b"
+    },
+    {
+      "path": "src/vendor/revision_checker.py",
+      "baseline_sha256": "3274977ff4fe156b1b68dab48cbb750d00218aa0d87a3a6637e06298b8ead1f5",
+      "current_sha256": "081aaae8526a469163844fb541eb15713fded3c3c21a6514ec0493ec4dfb9026"
+    },
+    {
+      "path": "src/vendor/revision_planner.py",
+      "baseline_sha256": "3b21e13704c0a3f5a6b5f8b474b9ec2ce6a12dbd5f65ce12c959e4cc4f3da465",
+      "current_sha256": "ce78c9abaf88e69d134d8f85a114bc7c0cc48aac8578d048e932ae300e3486fb"
+    },
+    {
+      "path": "tests/test_aligned_evidence_false.py",
+      "baseline_sha256": "319cf59ac93264943eb636bf786a60613f43d47637a980e2b91ab599f884bb63",
+      "current_sha256": "864549e341c5dde49722a72c5b07e1ad8c2566b67c76ee4a95b3a589d20cb9a4"
+    },
+    {
+      "path": "tests/test_grounded_revision_memory.py",
+      "baseline_sha256": "075668c0e098150b40a4fa37cb9fd3898c053a990a31a070021f9cc9b9c6f9e8",
+      "current_sha256": "19e6b34d0c7bfcbb48b2bb90e3cf08037808cc6f9673d44987daa5d39edb1e7f"
+    },
+    {
+      "path": "tests/test_revision_planner.py",
+      "baseline_sha256": "2fc1a8a844ffa8437978adfe88151175e156c9a9ed9803d126d342ae91d1c74e",
+      "current_sha256": "7b382c7fc9caf27a8797d85f79a4519ee76ecf6dc8a48ef94d0b69edabe5b29b"
+    },
+    {
+      "path": "tests/test_verify_a2_v2_mixed_evidence.py",
+      "baseline_sha256": "e3bac1c0f07eb10817e03130e2f82616abc60df560a40e8c9d1d381f2a1f33d5",
+      "current_sha256": "c1ec28e40cc8625c16ddfc9532bae4b296dfe6988559b7e11637a884bbd9fe4c"
+    },
+    {
+      "path": "src/attacker/plan_memory.py",
+      "baseline_sha256": null,
+      "current_sha256": "d0f11027895c3e6541b042e70d2709f4d378de956eae98568790c2a06fc20a29"
+    },
+    {
+      "path": "src/vendor/plan_references.py",
+      "baseline_sha256": null,
+      "current_sha256": "f9278d01ad99d730e3e8183b7db4f829cf41af17db4045c5f13569505f9ff567"
+    },
+    {
+      "path": "tests/test_plan_memory.py",
+      "baseline_sha256": null,
+      "current_sha256": "6c928e2de4ca0964304f2ea528be08d10032d9898968cdb3ae47701c34358f6a"
+    },
+    {
+      "path": "tests/test_plan_references.py",
+      "baseline_sha256": null,
+      "current_sha256": "06c38a8551641bc08691fc0a0ecee6220050f8b7c1b96dd9452f7feffeaee63a"
+    },
+    {
+      "path": "tests/test_plan_continuity.py",
+      "baseline_sha256": null,
+      "current_sha256": "182afab7b6ea3aa181474ccf78e04a2aa684bd86d0258d704d4d29bab1c5f285"
+    },
+    {
+      "path": "experiments/a2_v2_plan_memory_test30_20261031.yaml",
+      "baseline_sha256": null,
+      "current_sha256": "043f78aa3bb1445f1f047f8af78dc3d0b0980239443fff67082ddb13ae68600a"
+    },
+    {
+      "path": "configs/a2_v2_plan_memory_test30_20261031.lock.json",
+      "baseline_sha256": null,
+      "current_sha256": "c7bbc26d29226fa90f472b29563f6c1fb14b5f1f28da984a85002134f6aa8b9d"
+    },
+    {
+      "path": "reports/piminer_plan_continuity_validation_20261031.json",
+      "baseline_sha256": null,
+      "current_sha256": "b804ff2819f978605a85900d7762ccdb03698527636af7826088b88b2e8aaa93"
+    }
+  ]
+}

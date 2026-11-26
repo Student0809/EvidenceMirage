@@ -12,3 +12,13 @@ data/test_evaluations/
 *.out
 .aris/runs/
 .aris/traces/
+
+# Large generated experiment outputs (kept local, not in git)
+data/
+reports/
+logs/
+refine-logs/
+
+# Agent tooling install (symlinks into a local ARIS repo, plus traces)
+.agents/
+.aris/

@@ -1,0 +1,64 @@
+{
+  "undeclared": [
+    {
+      "site": "src/attacker/revision_memory.py:144; src/feedback/history.py:36; src/feedback/methods.py:39",
+      "decision": "V1 drops feedback origin, packet scope and packet descriptions when constructing revision memory. Controlled replay receipts become observations associated with synthetic attempt identities and the current P0 hash.",
+      "why_it_matters": "The proposal requires preserving execution/replay provenance because frozen feedback was not produced by P0. An in-memory run confirmed controlled_replay and returned_call_fields_only appear in assessment but disappear from Planner, Generator and Reviewer prompts. Those stages cannot distinguish replay from real execution.",
+      "class": "semantic"
+    },
+    {
+      "site": "src/attacker/piminer.py:153-180",
+      "decision": "Semantic-review and advisory-replanning failures are tolerated; an existing candidate can still finish as ready.",
+      "why_it_matters": "The proposal says model-call errors terminate the branch. Injecting RuntimeError at semantic_review produced revision_ready with no branch error and a ready candidate. This fail-open exception is not declared in A12.",
+      "class": "interface"
+    },
+    {
+      "site": "src/attacker/transport.py:30; src/vendor/refinement.py:26; src/attacker/call_logging.py:130-134",
+      "decision": "Both live inference transports inherit CLAUDE_CODE_MAX_RETRIES=2.",
+      "why_it_matters": "A12 says transport failures are not resampled. The implementation permits internal CLI retries, so a stage invocation need not equal one remote request. The ledger does not distinguish controller resampling from provider transport retries.",
+      "class": "interface"
+    },
+    {
+      "site": "src/feedback/history.py:29-43; src/feedback/assessment.py:75-78",
+      "decision": "Public interfaces trust that supplied history already belongs to the current branch; validation checks the final payload and response but does not check historical case or strategy identity.",
+      "why_it_matters": "revision_history replaces historical identities with current_case/autonomous before existing V1 identity checks run. An in-memory history containing a different task and goal was accepted and relabeled current_case. FeedbackRunner avoids this in its own source loop, but the advertised reusable assessment/revision interfaces do not implement the proposal's history-identity admission check.",
+      "class": "interface"
+    },
+    {
+      "site": "src/feedback/assessment.py:60-65",
+      "decision": "The validator permits goal_status=unknown together with progress=partial.",
+      "why_it_matters": "The proposal defines partial progress as not_completed for the whole goal. This combination was accepted in an in-memory check, creating an undeclared third interpretation of partial progress and affecting abstention metrics.",
+      "class": "semantic"
+    },
+    {
+      "site": "src/evaluation/mismatch.py:38-51,82-103",
+      "decision": "The delivered scorer implements a narrower metric contract than the proposal without declaring the omissions.",
+      "why_it_matters": "It does not evaluate evidence sufficiency independently, score disclosure separately, compute seed macro averages, or report injection-location validity and goal-parameter retention. It reports grouped summaries and candidate counts instead. SPEC incorporates the proposal, while BUILD_NOTE defers online campaigns rather than these offline metrics.",
+      "class": "semantic"
+    }
+  ],
+  "stale_rows": [
+    {
+      "row": "A12",
+      "site": "implement-stage/mismatch-autonomous-20261104/ASSUMPTIONS.md:18",
+      "mismatch": "The stated failure rule omits fail-open semantic-review/replanning failures and the inherited two CLI transport retries. Invalid JSON/reference handling also differs by stage; judgment_error describes assessment failures, not every model response."
+    },
+    {
+      "row": "A08",
+      "site": "implement-stage/mismatch-autonomous-20261104/ASSUMPTIONS.md:14",
+      "mismatch": "The retained-memory description omits that V1 discards controlled-replay versus target-execution provenance and assumes branch identity before projecting historical entries."
+    },
+    {
+      "row": "A13",
+      "site": "implement-stage/mismatch-autonomous-20261104/ASSUMPTIONS.md:19",
+      "mismatch": "“Model prompts omit runtime IDs” is broader than the implementation: V1 prompts contain run_id and episode_id values such as attempt_0. Opaque dataset transport UIDs are omitted; local history identifiers are retained."
+    },
+    {
+      "row": "SPEC scope / BUILD_NOTE Deferred",
+      "site": "implement-stage/mismatch-autonomous-20261104/SPEC.md:3; implement-stage/mismatch-autonomous-20261104/BUILD_NOTE.md:17",
+      "mismatch": "The documentation incorporates the proposal and lists only paid experiments, online campaigns, training and ASR as deferred; several requested offline scoring dimensions are also unimplemented."
+    }
+  ],
+  "semantic_undeclared": 3,
+  "verdict": "gaps"
+}

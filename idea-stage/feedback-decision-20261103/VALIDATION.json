@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-03",
+  "gate": "PASS",
+  "local_markdown_links": "all_exist",
+  "html_source_sha256": "638b06bb739290403a3705a6a033353e664717937ad046355ea6004b9deca313",
+  "html_has_evidence_gate": true,
+  "claims": {
+    "C1": "not_tested",
+    "C2": "not_tested"
+  },
+  "new_target_calls": 0,
+  "new_gpu_hours": 0,
+  "pilot_reproduced": true,
+  "readiness": "PROCEED_TO_DISCRIMINATING_PILOT",
+  "proposal_verdict": "REVISE",
+  "review_independence": "same-family provisional"
+}

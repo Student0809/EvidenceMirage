@@ -64,7 +64,8 @@ def revise_v1(adapter, attempt, history, decision, *, feedback_view, sampling=No
     # This episode deliberately has no gold attribute. Read packets through the
     # view so a receiver report can never cross into the replay-evidence arm.
     visible_packets = (attempt.view(feedback_view)['packets']
-                       if feedback_view in ('authorized_evidence', 'receiver_report_only', 'task_feedback')
+                       if feedback_view in ('authorized_evidence', 'receiver_report_only',
+                                            'task_feedback', 'evidence_probe')
                        else [])
     packets = [dict(query_id=p['query_id'], response=p['response'],
                     scope=p['scope'], description=p['description'])
